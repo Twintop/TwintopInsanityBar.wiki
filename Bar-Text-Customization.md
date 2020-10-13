@@ -90,4 +90,5 @@ If we change the text to swap positions and to introduce a NOT (!):
 `{!$vfTime}[IF - We are NOT in Voidform][ELSE - We are in Voidform]`
 
 Then, when you are in Voidform, the text will read:
+
 `ELSE - We are in Voidform` 
