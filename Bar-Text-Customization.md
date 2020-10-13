@@ -60,12 +60,13 @@ Variable|Description
 #md<br>#massDispel|Mass Dispel
 
 # Boolean Logic
-The general format for a simple if/else expression is:
+Simple Boolean logic can be used on any of the variables listed above (not icons!). The general format for a simple if/else expression is:
 
 `{$variable}[Printed if TRUE]`
+
 `{$variable}[Printed if TRUE][Printed if FALSE]`
 
-Simple Boolean logic can be used on any of the variables listed above (not icons!). Additionally, NOT (!) is supported on the variable as such:
+The ELSE/FALSE component is optional. IF/ELSE expressions can not be nested and presently does not support AND or OR operations. NOT (!) is supported on the variable as such:
 
 `{!$variable}[Printed if TRUE][Printed if FALSE]`
 
