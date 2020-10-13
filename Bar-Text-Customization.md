@@ -1,4 +1,4 @@
-Twintop's Insanity Bar allows for extensive customization of it's text with limited support for Boolean logic.
+Twintop's Insanity Bar allows for extensive customization of it's text with many variables, spell icons, and limited support for Boolean logic.
 
 # Variables
 Variable|Example|Description
@@ -58,3 +58,35 @@ Variable|Description
 #ecttv<br>#tb|Eternal Call to the Void
 #loi|Lash of Insanity
 #md<br>#massDispel|Mass Dispel
+
+# Boolean Logic
+The general format for a simple if/else expression is:
+
+`{$variable}[Printed if TRUE]`
+`{$variable}[Printed if TRUE][Printed if FALSE]`
+
+Simple Boolean logic can be used on any of the variables listed above (not icons!). Additionally, NOT (!) is supported on the variable as such:
+
+`{!$variable}[Printed if TRUE][Printed if FALSE]`
+
+A variable is considered TRUE if it has a value other than 0, NIL, or FALSE.
+
+**Examples**
+For the given text:
+
+`{$vfTime}[IF - We are in Voidform][ELSE - We are NOT in Voidform]`
+
+Assuming you are in Voidform, then $vfTime will be greater than 0. When used as a varible $vfTime will be TRUE, so the result would be: 
+
+`IF - We are in Voidform`
+
+When you drop out of Voidform, $vfTime = 0, which is FALSE. The result then would be:
+
+`ELSE - We are NOT in Voidform`
+
+If we change the text to swap positions and to introduce a NOT (!):
+
+`{!$vfTime}[IF - We are NOT in Voidform][ELSE - We are in Voidform]`
+
+Then, when you are in Voidform, the text will read:
+`ELSE - We are in Voidform` 
