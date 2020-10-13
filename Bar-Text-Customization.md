@@ -12,7 +12,6 @@ $casting|10|Current Insanity incoming from the spell presently being hardcast.
 $passive|10|Passive Insanity incoming. Includes incoming Insanity from Shadowfiend/Mindbender (depends on settings), Auspicious Spirits, Death and Madness, and Eternal Call to the Void's Void Lasher and Void Tentacle procs.
 $insanityPlusCasting|20|Current + Casting Insanity total.
 $insanityPlusPassive|20|Current + Passive Insanity total.
-$insanityPlusPassive|20|Current + Passive Insanity total.
 $insanityTotal|30|Current + Passive + Casting Insanity total.
 $damInsanity|40|Insanity from Death and Madness.
 $damTicks|2|Number of ticks left on Death and Madness.
@@ -36,3 +35,26 @@ $vbCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Void
 $hvAvgTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
 $vbAvgCasts|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit% for double duration extension gains.
 $ttd|5.6|Time To Die of current target, in seconds.
+\|n||Newline.
+
+# Supported Icons
+Variable|Description
+---|---
+#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#vf<br>#voidform|Voidform
+#vb<br>#voidBolt|Void Bolt
+#mb<br>#mindBlast|Mind Blast
+#mf<br>#mindFlay|Mind Flay
+#ms<br>#mindSear|Mind Sear
+#voit<br>#voidTorrent|Void Torrent
+#dam<br>#deathAndMadness|Death and Madness
+#swp<br>#shadowWordPain|Shadow Word: Pain
+#vt<br>#vampiricTouch|Vampiric Touch
+#dp<br>#devouringPlague|Devouring Plague
+#mDev<br>#mindDevourer|Mind Devourer
+#as<br>#auspiciousSpirits|Auspicious Spirits
+#sa<br>#shadowyApparition|Shadowy Apparition
+#sf<br>#shadowfiend<br>#mindbender|Mindbender/Shadowfiend
+#ecttv<br>#tb|Eternal Call to the Void
+#loi|Lash of Insanity
+#md<br>#massDispel|Mass Dispel
