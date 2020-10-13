@@ -1,0 +1,38 @@
+Twintop's Insanity Bar allows for extensive customization of it's text with limited support for Boolean logic.
+
+# Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD.
+$haste|1.30|Current Haste %.
+$crit|1.20|Current Crit %.
+$mastery|1.10|Current Mastery %.
+$insanity|10|Current Insanity.
+$casting|10|Current Insanity incoming from the spell presently being hardcast.
+$passive|10|Passive Insanity incoming. Includes incoming Insanity from Shadowfiend/Mindbender (depends on settings), Auspicious Spirits, Death and Madness, and Eternal Call to the Void's Void Lasher and Void Tentacle procs.
+$insanityPlusCasting|20|Current + Casting Insanity total.
+$insanityPlusPassive|20|Current + Passive Insanity total.
+$insanityPlusPassive|20|Current + Passive Insanity total.
+$insanityTotal|30|Current + Passive + Casting Insanity total.
+$damInsanity|40|Insanity from Death and Madness.
+$damTicks|2|Number of ticks left on Death and Madness.
+$mbInsanity|40|Insanity from Shadowfiend/Mindbender (per settings).
+$mbGcds|4|Number of GCDs left on Shadowfiend/Mindbender.
+$mbSwings|5|Number of swings left on Shadowfiend/Mindbender.
+$mbTime|6.0|Time left on Shadowfiend/Mindbender.
+$cttvEquipped|true/false|Checks if you have Call to the Void equipped. **Logic variable only!**
+$ecttvCount|2|Number of active Void Tendrils and Void Lashers.
+$loiInsanity|15|Insanity from all Void Tendrils and Void Lashers.
+$loiTicks|5|Number of ticks remaining for all active Void Tendrils and Void Lashers.
+$asInsanity|10|Insanity from Auspicious Spirits.
+$asCount|5|Number of Auspicious Spirits in flight towards targets.
+$swpCount|5|Total number of targets afflicted by your Shadow Word: Pain.
+$vtCount|5|Total number of targets afflicted by your Vampiric Touch.
+$dpCount|1|Total number of targets afflicted by your Devouring Plague.
+$mdTime|5.6|Time remaining on Mind Devourer buff, in seconds.
+$vfTime|12.3|Duration remaining of Voidform, in seconds.
+$hvTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Does not account for Crit %.
+$vbCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit%.
+$hvAvgTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
+$vbAvgCasts|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit% for double duration extension gains.
+$ttd|5.6|Time To Die of current target, in seconds.
