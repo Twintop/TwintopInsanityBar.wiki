@@ -1,4 +1,4 @@
-Twintop's Insanity Bar provides most of the calculated output for use by other addons or WeakAuras via a global variable, **Global_TwintopInsanityBar**.
+Twintop's Insanity Bar provides most of the calculated output for use by other addons or WeakAuras via a global variable, **_G.Global_TwintopInsanityBar**.
 
 # Example
 
