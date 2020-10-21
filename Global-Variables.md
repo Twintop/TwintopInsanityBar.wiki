@@ -1,20 +1,20 @@
-Twintop's Insanity Bar provides most of the calculated output for use by other addons or WeakAuras via a global variable, **_G.Global_TwintopInsanityBar**.
+Twintop's Insanity Bar provides most of the calculated output for use by other addons or WeakAuras via a global variable. The name of this variable is **_G.Global_TwintopResourceBar**. For Shadow Priests/Insanity Bar, **_G.Global_TwintopInsanityBar** is deprecated but still supported as of version 9.0.2.12-release.
 
 # Example
 
-The following example is a CustomText function in a WeakAura. It pulls data about Auspicious Spirits and Insanity from the Global_TwintopInsanityBar variable and formats it with colors based on this same data:
+The following example is a CustomText function in a WeakAura. It pulls data about Auspicious Spirits and Insanity from the _G.Global_TwintopResourceBar variable and formats it with colors based on this same data:
 
 ```Lua
 function()
     local specGroup = GetActiveSpecGroup()
     local isLotVSelected = select(4, GetTalentInfo(7, 1, specGroup))
     
-    local tib = _G.Global_TwintopInsanityBar
+    local tib = _G.Global_TwintopResourceBar
     
     if tib ~= nil then
         local color = "FFFFFFFF"
         local insanityColor = "FFFFFFFF"
-        local currentInsanity = tib.insanity.insanity
+        local currentInsanity = tib.resource.resource
         local vfCount = tib.voidform.stacks
         local asCount = tib.auspiciousSpirits.count
         local asInsanity = tib.auspiciousSpirits.insanity    
@@ -37,34 +37,48 @@ function()
 end
 ```
 
-# All Variables Available
+# Shadow Priest / Insanity Bar Variables Available
+
+**NOTE:** The variable _G.Global_TwintopInsanityBar is deprecated. Unless otherwise denoted before, using _G.Global_TwintopInsanityBar or _G.Global_TwintopResourceBar will return the same values.
 
 Variable|Example|Value
 ---|---|---
-_G.Global_TwintopInsanityBar.ttd|1.2|Time To Die on the current target, in seconds. "--" if disabled.
-_G.Global_TwintopInsanityBar.voidform.hungeringVoid.timeRemaining|1.2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Does not account for Crit %.
-_G.Global_TwintopInsanityBar.voidform.hungeringVoid.voidBoltCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit %.
-_G.Global_TwintopInsanityBar.voidform.hungeringVoid.timeRemainingAverage|1.2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
-_G.Global_TwintopInsanityBar.voidform.hungeringVoid.voidBoltCastsAverage|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit % for double duration extension gains.
-_G.Global_TwintopInsanityBar.insanity.insanity|10|Current Insanity. Same as the value returned from WoW API.
-_G.Global_TwintopInsanityBar.insanity.casting|10|Current Insanity incoming from the spell presently being hardcast.
-_G.Global_TwintopInsanityBar.insanity.passive|10|Passive Insanity incoming. Includes incoming Insanity from Shadowfiend/Mindbender (depends on settings), Auspicious Spirits, Death and Madness, and Eternal Call to the Void's Void Lasher and Void Tentacle procs.
-_G.Global_TwintopInsanityBar.insanity.auspiciousSpirits|10|Auspicious Spirits passive Insanity incoming. If not tracking Auspicious Spirits, then 0.
-_G.Global_TwintopInsanityBar.insanity.mindbender|10|Shadowfiend/Mindbender passive Insanity incoming. Value depends on settings.
-_G.Global_TwintopInsanityBar.insanity.deathAndMadness|10|Death and Madness passive Insanity incoming.
-_G.Global_TwintopInsanityBar.insanity.exttv|10|Eternal Call to the Void's Void Lasher and Void Tendril passive Insanity incoming.
-_G.Global_TwintopInsanityBar.auspiciousSpirits.insanity|10|Auspicious Spirits passive Insanity incoming. If not tracking Auspicious Spirits, then 0.
-_G.Global_TwintopInsanityBar.auspiciousSpirits.count|10|Number of Shadowy Apparitions currently in flight towards targets. If not tracking Auspicious Spirits, then 0.
-_G.Global_TwintopInsanityBar.dots.swpCount|5|Total number of targets afflicted by your Shadow Word: Pain.
-_G.Global_TwintopInsanityBar.dots.vtCount|5|Total number of targets afflicted by your Vampiric Touch.
-_G.Global_TwintopInsanityBar.dots.dpCount|1|Total number of targets afflicted by your Devouring Plague.
-_G.Global_TwintopInsanityBar.mindbender.insanity|10|Shadowfiend/Mindbender passive Insanity incoming. Value depends on settings.
-_G.Global_TwintopInsanityBar.mindbender.gcds|5|Number of GCDs that Shadowfiend/Mindbender has until it despawns.
-_G.Global_TwintopInsanityBar.mindbender.swings|5|Number of swings that Shadowfiend/Mindbender has until it despawns.
-_G.Global_TwintopInsanityBar.mindbender.time|1.2|Amount of time in seconds that Shadowfiend/Mindbender has until it despawns.
-_G.Global_TwintopInsanityBar.mindSear.targetsHit|5|Number of targets currently being hit by Mind Sear.
-_G.Global_TwintopInsanityBar.deathAndMadness.insanity|10|Death and Madness passive Insanity incoming.
-_G.Global_TwintopInsanityBar.deathAndMadness.ticks|2|Number of ticks remaining on Death and Madness.
-_G.Global_TwintopInsanityBar.eternalCallToTheVoid.insanity|10|Eternal Call to the Void's Void Lasher and Void Tendril passive Insanity incoming.
-_G.Global_TwintopInsanityBar.eternalCallToTheVoid.ticks|10|Total number of ticks of Mind Flay and Mind Sear between all active Void Lashers and Void Tendrils.
-_G.Global_TwintopInsanityBar.eternalCallToTheVoid.count|2|Total number of active Void Lashers and Void Tendrils.
+_G.Global_TwintopResourceBar.ttd|1.2|Time To Die on the current target, in seconds. "--" if disabled.
+_G.Global_TwintopResourceBar.voidform.hungeringVoid.timeRemaining|1.2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Does not account for Crit %.
+_G.Global_TwintopResourceBar.voidform.hungeringVoid.voidBoltCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit %.
+_G.Global_TwintopResourceBar.voidform.hungeringVoid.timeRemainingAverage|1.2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
+_G.Global_TwintopResourceBar.voidform.hungeringVoid.voidBoltCastsAverage|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit % for double duration extension gains.
+_G.Global_TwintopResourceBar.resource.resource<br>_G.Global_TwintopInsanityBar.insanity.insanity|10|Current Insanity. Same as the value returned from WoW API.
+_G.Global_TwintopResourceBar.resource.casting<br>_G.Global_TwintopInsanityBar.insanity.casting|10|Current Insanity incoming from the spell presently being hardcast.
+_G.Global_TwintopResourceBar.resource.passive<br>_G.Global_TwintopInsanityBar.insanity.passive|10|Passive Insanity incoming. Includes incoming Insanity from Shadowfiend/Mindbender (depends on settings), Auspicious Spirits, Death and Madness, and Eternal Call to the Void's Void Lasher and Void Tentacle procs.
+_G.Global_TwintopResourceBar.resource.auspiciousSpirits<br>_G.Global_TwintopInsanityBar.insanity.auspiciousSpirits|10|Auspicious Spirits passive Insanity incoming. If not tracking Auspicious Spirits, then 0.
+_G.Global_TwintopResourceBar.resource.mindbender<br>_G.Global_TwintopInsanityBar.insanity.mindbender|10|Shadowfiend/Mindbender passive Insanity incoming. Value depends on settings.
+_G.Global_TwintopResourceBar.resource.deathAndMadness<br>_G.Global_TwintopInsanityBar.insanity.deathAndMadness|10|Death and Madness passive Insanity incoming.
+_G.Global_TwintopResourceBar.resource.ecttv<br>_G.Global_TwintopInsanityBar.insanity.exttv|10|Eternal Call to the Void's Void Lasher and Void Tendril passive Insanity incoming.
+_G.Global_TwintopResourceBar.auspiciousSpirits.insanity|10|Auspicious Spirits passive Insanity incoming. If not tracking Auspicious Spirits, then 0.
+_G.Global_TwintopResourceBar.auspiciousSpirits.count|10|Number of Shadowy Apparitions currently in flight towards targets. If not tracking Auspicious Spirits, then 0.
+_G.Global_TwintopResourceBar.dots.swpCount|5|Total number of targets afflicted by your Shadow Word: Pain.
+_G.Global_TwintopResourceBar.dots.vtCount|5|Total number of targets afflicted by your Vampiric Touch.
+_G.Global_TwintopResourceBar.dots.dpCount|1|Total number of targets afflicted by your Devouring Plague.
+_G.Global_TwintopResourceBar.mindbender.insanity|10|Shadowfiend/Mindbender passive Insanity incoming. Value depends on settings.
+_G.Global_TwintopResourceBar.mindbender.gcds|5|Number of GCDs that Shadowfiend/Mindbender has until it despawns.
+_G.Global_TwintopResourceBar.mindbender.swings|5|Number of swings that Shadowfiend/Mindbender has until it despawns.
+_G.Global_TwintopResourceBar.mindbender.time|1.2|Amount of time in seconds that Shadowfiend/Mindbender has until it despawns.
+_G.Global_TwintopResourceBar.mindSear.targetsHit|5|Number of targets currently being hit by Mind Sear.
+_G.Global_TwintopResourceBar.deathAndMadness.insanity|10|Death and Madness passive Insanity incoming.
+_G.Global_TwintopResourceBar.deathAndMadness.ticks|2|Number of ticks remaining on Death and Madness.
+_G.Global_TwintopResourceBar.eternalCallToTheVoid.insanity|10|Eternal Call to the Void's Void Lasher and Void Tendril passive Insanity incoming.
+_G.Global_TwintopResourceBar.eternalCallToTheVoid.ticks|10|Total number of ticks of Mind Flay and Mind Sear between all active Void Lashers and Void Tendrils.
+_G.Global_TwintopResourceBar.eternalCallToTheVoid.count|2|Total number of active Void Lashers and Void Tendrils.
+
+
+# Elemental Shaman / Malestrom Bar Variables Available
+
+Variable|Example|Value
+---|---|---
+_G.Global_TwintopResourceBar.ttd|1.2|Time To Die on the current target, in seconds. "--" if disabled.
+_G.Global_TwintopResourceBar.resource.resource|10|Current Maelstrom. Same as the value returned from WoW API.
+_G.Global_TwintopResourceBar.resource.casting|10|Current Maelstrom incoming from the spell presently being hardcast.
+_G.Global_TwintopResourceBar.resource.passive|10|Passive Maelstrom incoming. **This will currently always return 0.**
+_G.Global_TwintopResourceBar.dots.fsCount|3|Total number of targets afflicted by your Flame Shock.
+_G.Global_TwintopResourceBar.chainLightning.targetsHit|3|Total number of targets hit by your recently cast Chain Lightning or Lava Beam.
