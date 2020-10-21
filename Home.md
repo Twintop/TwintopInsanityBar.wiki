@@ -1,1 +1,1 @@
-Welcome to the TwintopInsanityBar wiki!
+Welcome to the Twintop's Resource Bar wiki!
