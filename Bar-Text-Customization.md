@@ -1,63 +1,4 @@
-Twintop's Insanity Bar allows for extensive customization of it's text with many variables, spell icons, and limited support for Boolean logic.
-
-# Variables
-Variable|Example|Description
----|---|---
-$gcd|1.25|Current GCD.
-$haste|1.30|Current Haste %.
-$crit|1.20|Current Crit %.
-$mastery|1.10|Current Mastery %.
-$insanity|10|Current Insanity.
-$casting|10|Current Insanity incoming from the spell presently being hardcast.
-$passive|10|Passive Insanity incoming. Includes incoming Insanity from Shadowfiend/Mindbender (depends on settings), Auspicious Spirits, Death and Madness, and Eternal Call to the Void's Void Lasher and Void Tentacle procs.
-$insanityPlusCasting|20|Current + Casting Insanity total.
-$insanityPlusPassive|20|Current + Passive Insanity total.
-$insanityTotal|30|Current + Passive + Casting Insanity total.
-$damInsanity|40|Insanity from Death and Madness.
-$damTicks|2|Number of ticks left on Death and Madness.
-$mbInsanity|40|Insanity from Shadowfiend/Mindbender (per settings).
-$mbGcds|4|Number of GCDs left on Shadowfiend/Mindbender.
-$mbSwings|5|Number of swings left on Shadowfiend/Mindbender.
-$mbTime|6.0|Time left on Shadowfiend/Mindbender.
-$cttvEquipped|true/false|Checks if you have Call to the Void equipped. **Logic variable only!**
-$ecttvCount|2|Number of active Void Tendrils and Void Lashers.
-$loiInsanity|15|Insanity from all Void Tendrils and Void Lashers.
-$loiTicks|5|Number of ticks remaining for all active Void Tendrils and Void Lashers.
-$asInsanity|10|Insanity from Auspicious Spirits.
-$asCount|5|Number of Auspicious Spirits in flight towards targets.
-$swpCount|5|Total number of targets afflicted by your Shadow Word: Pain.
-$vtCount|5|Total number of targets afflicted by your Vampiric Touch.
-$dpCount|1|Total number of targets afflicted by your Devouring Plague.
-$mdTime|5.6|Time remaining on Mind Devourer buff, in seconds.
-$vfTime|12.3|Duration remaining of Voidform, in seconds.
-$hvTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Does not account for Crit %.
-$vbCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit%.
-$hvAvgTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
-$vbAvgCasts|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit% for double duration extension gains.
-$ttd|5.6|Time To Die of current target, in seconds.
-\|n||Newline.
-
-# Supported Icons
-Variable|Description
----|---
-#casting|The icon of the Insanity generating spell you are currently hardcasting.
-#vf<br>#voidform|Voidform
-#vb<br>#voidBolt|Void Bolt
-#mb<br>#mindBlast|Mind Blast
-#mf<br>#mindFlay|Mind Flay
-#ms<br>#mindSear|Mind Sear
-#voit<br>#voidTorrent|Void Torrent
-#dam<br>#deathAndMadness|Death and Madness
-#swp<br>#shadowWordPain|Shadow Word: Pain
-#vt<br>#vampiricTouch|Vampiric Touch
-#dp<br>#devouringPlague|Devouring Plague
-#mDev<br>#mindDevourer|Mind Devourer
-#as<br>#auspiciousSpirits|Auspicious Spirits
-#sa<br>#shadowyApparition|Shadowy Apparition
-#sf<br>#shadowfiend<br>#mindbender|Mindbender/Shadowfiend
-#ecttv<br>#tb|Eternal Call to the Void
-#loi|Lash of Insanity
-#md<br>#massDispel|Mass Dispel
+Twintop's Resource Bar allows for extensive customization of it's text with many variables, spell icons, and limited support for Boolean logic.
 
 # Boolean Logic
 Simple Boolean logic can be used on any of the variables listed above (not icons!). The general format for a simple if/else expression is:
@@ -92,3 +33,96 @@ If we change the text to swap positions and to introduce a NOT (!):
 Then, when you are in Voidform, the text will read:
 
 `ELSE - We are in Voidform` 
+
+# Shadow Priest
+## Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
+$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$insanity<br>$resource|10|Current Insanity.
+$insanityMax<br>$resourceMax|100|Maximum Insanity. **When used as a logic variable, always TRUE!**
+$casting|10|Current Insanity incoming from the spell presently being hardcast.
+$passive|10|Passive Insanity incoming. Includes incoming Insanity from Shadowfiend/Mindbender (depends on settings), Auspicious Spirits, Death and Madness, and Eternal Call to the Void's Void Lasher and Void Tentacle procs.
+$insanityPlusCasting<br>$resourcePlusCasting|20|Current + Casting Insanity total.
+$insanityPlusPassive<br>$resourcePlusPassive|20|Current + Passive Insanity total.
+$insanityTotal<br>$resourceTotal|30|Current + Passive + Casting Insanity total.
+$damInsanity|40|Insanity from Death and Madness.
+$damTicks|2|Number of ticks left on Death and Madness.
+$mbInsanity|40|Insanity from Shadowfiend/Mindbender (per settings).
+$mbGcds|4|Number of GCDs left on Shadowfiend/Mindbender.
+$mbSwings|5|Number of swings left on Shadowfiend/Mindbender.
+$mbTime|6.0|Time left on Shadowfiend/Mindbender.
+$cttvEquipped|true/false|Checks if you have Call to the Void equipped. **Logic variable only!**
+$ecttvCount|2|Number of active Void Tendrils and Void Lashers.
+$loiInsanity|15|Insanity from all Void Tendrils and Void Lashers.
+$loiTicks|5|Number of ticks remaining for all active Void Tendrils and Void Lashers.
+$asInsanity|10|Insanity from Auspicious Spirits.
+$asCount|5|Number of Auspicious Spirits in flight towards targets.
+$swpCount|5|Total number of targets afflicted by your Shadow Word: Pain.
+$vtCount|5|Total number of targets afflicted by your Vampiric Touch.
+$dpCount|1|Total number of targets afflicted by your Devouring Plague.
+$mdTime|5.6|Time remaining on Mind Devourer buff, in seconds.
+$vfTime|12.3|Duration remaining of Voidform, in seconds.
+$hvTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Does not account for Crit %.
+$vbCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit%.
+$hvAvgTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
+$vbAvgCasts|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit% for double duration extension gains.
+$ttd|5.6|Time To Die of current target, in seconds.
+\|n||Newline.
+
+## Supported Icons
+Variable|Description
+---|---
+#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#vf<br>#voidform|Voidform
+#vb<br>#voidBolt|Void Bolt
+#mb<br>#mindBlast|Mind Blast
+#mf<br>#mindFlay|Mind Flay
+#ms<br>#mindSear|Mind Sear
+#voit<br>#voidTorrent|Void Torrent
+#dam<br>#deathAndMadness|Death and Madness
+#swp<br>#shadowWordPain|Shadow Word: Pain
+#vt<br>#vampiricTouch|Vampiric Touch
+#dp<br>#devouringPlague|Devouring Plague
+#mDev<br>#mindDevourer|Mind Devourer
+#as<br>#auspiciousSpirits|Auspicious Spirits
+#sa<br>#shadowyApparition|Shadowy Apparition
+#sf<br>#shadowfiend<br>#mindbender|Mindbender/Shadowfiend
+#ecttv<br>#tb|Eternal Call to the Void
+#loi|Lash of Insanity
+#md<br>#massDispel|Mass Dispel
+
+# Elemental Shaman
+## Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
+$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$maelstrom<br>$resource|10|Current Maelstrom.
+$maelstromMax<br>$resourceMax|100|Maximum Maelstrom. **When used as a logic variable, always TRUE!**
+$casting|10|Current Maelstrom incoming from the spell presently being hardcast.
+$passive|10|Passive Maelstrom incoming. **Currently always FALSE!**
+$maelstromPlusCasting<br>$resourcePlusCasting|20|Current + Casting Maelstrom total.
+$maelstromPlusPassive<br>$resourcePlusPassive|20|Current + Passive Maelstrom total.
+$maelstromTotal<br>$resourceTotal|30|Current + Passive + Casting Maelstrom total.
+$fsCount|1|Total number of targets afflicted by your Flame Shock.
+$ttd|5.6|Time To Die of current target, in seconds.
+\|n||Newline.
+
+## Supported Icons
+Variable|Description
+---|---
+#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#chainLightning|Chain Lightning
+#elementalBlast|Elemental Blast
+#flameShock|Flame Shock
+#icefury|Icefury
+#lavaBeam|Lava Beam
+#lavaBurst|Lava Burst
+#lightningBolt|Lightning Bolt
+#lightningShield|Lightning Shield
