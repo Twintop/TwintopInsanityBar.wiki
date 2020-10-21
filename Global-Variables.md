@@ -5,29 +5,23 @@ Twintop's Insanity Bar provides most of the calculated output for use by other a
 The following example is a CustomText function in a WeakAura. It pulls data about Auspicious Spirits and Insanity from the _G.Global_TwintopResourceBar variable and formats it with colors based on this same data:
 
 ```Lua
-function()
-    local specGroup = GetActiveSpecGroup()
-    local isLotVSelected = select(4, GetTalentInfo(7, 1, specGroup))
-    
+function()    
     local tib = _G.Global_TwintopResourceBar
     
     if tib ~= nil then
         local color = "FFFFFFFF"
         local insanityColor = "FFFFFFFF"
         local currentInsanity = tib.resource.resource
-        local vfCount = tib.voidform.stacks
         local asCount = tib.auspiciousSpirits.count
         local asInsanity = tib.auspiciousSpirits.insanity    
         local totalInsanity = currentInsanity + asInsanity
         
-        if vfCount ~= nil and vfCount > 0 then --In Voidform, don't care about overflow. Green light!
-            insanityColor = "FF00FF00";
-        elseif totalInsanity >= 100 then --Hard overflow of Insanity. Red light!
+        if totalInsanity >= 100 then --Hard overflow of Insanity. Red light!
             insanityColor = "FFFF0000";
-        elseif (isLotVSelected and currentInsanity >= 65)  then --We can active Voidform but aren't overflowing yet. Yellow light!
+        elseif currentInsanity >= 60 then --We can cast Devouring Plague but aren't overflowing yet. Yellow light!
             insanityColor = "FFFFFF00";
-        else
-            insanityColor = "FFFFFFFF";
+        else --We're good to go. Green light!
+            insanityColor = "FF00FF00";
         end
         
         return string.format("|c%s%s|r\n|c%s+%1.f|r", color, asCount, insanityColor, asInsanity)
