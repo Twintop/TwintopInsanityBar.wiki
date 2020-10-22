@@ -18,7 +18,7 @@ function()
         
         if totalInsanity >= 100 then --Hard overflow of Insanity. Red light!
             insanityColor = "FFFF0000";
-        elseif currentInsanity >= 60 then --We can cast Devouring Plague but aren't overflowing yet. Yellow light!
+        elseif currentInsanity >= 50 then --We can cast Devouring Plague but aren't overflowing yet. Yellow light!
             insanityColor = "FFFFFF00";
         else --We're good to go. Green light!
             insanityColor = "FF00FF00";
