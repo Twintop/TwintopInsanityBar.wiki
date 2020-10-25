@@ -126,6 +126,7 @@ Variable|Description
 #chainLightning|Chain Lightning
 #elementalBlast|Elemental Blast
 #flameShock|Flame Shock
+#frostShock|Frost Shock
 #icefury|Icefury
 #lavaBeam|Lava Beam
 #lavaBurst|Lava Burst
