@@ -113,6 +113,9 @@ $maelstromPlusPassive<br>$resourcePlusPassive|20|Current + Passive Maelstrom tot
 $maelstromTotal<br>$resourceTotal|30|Current + Passive + Casting Maelstrom total.
 $overcap<br>$maelstromOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Maelstrom. **Logic variable only!**
 $fsCount|1|Total number of targets afflicted by your Flame Shock.
+$ifStacks|4|Number of Icefury stacks allowing for instant-cast and Maelstrom generating Frost Shock casts remaining.
+$ifMaelstrom|4|Total Maelstrom from available Icefury instant-cast Frost Shock casts remaining.
+$ifTime|4|Time remaining on Icefury buff.
 $ttd|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
 
