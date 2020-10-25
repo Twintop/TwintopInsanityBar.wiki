@@ -132,3 +132,53 @@ Variable|Description
 #lavaBurst|Lava Burst
 #lightningBolt|Lightning Bolt
 #lightningShield|Lightning Shield
+
+# Balance Druid
+## Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
+$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$astralPower<br>$resource|10|Current Astral Power.
+$astralPowerMax<br>$resourceMax|100|Maximum Astral Power. **When used as a logic variable, always TRUE!**
+$casting|10|Current Astral Power incoming from the spell presently being hardcast.
+$passive|10|Passive Astral Power incoming from Fury of Elune and Nature's Balance.
+$astralPowerPlusCasting<br>$resourcePlusCasting|20|Current + Casting Astral Power total.
+$astralPowerPlusPassive<br>$resourcePlusPassive|20|Current + Passive Astral Power total.
+$astralPowerTotal<br>$resourceTotal|30|Current + Passive + Casting Astral Power total.
+$overcap<br>$astralPowerOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Astral Power. **Logic variable only!**
+$sunfireCount|3|Total number of targets afflicted by your Sunfire.
+$moonfireCount|3|Total number of targets afflicted by your Moonfire.
+$stellarFlareCount|3|Total number of targets afflicted by your Stellar Flare.
+$foeAstralPower|1|Passive Astral Power incoming from Fury of Elune.
+$foeTicks|10|Number of ticks of Fury of Elune remaining.
+$foeTime|4.5|Amount of time remaining on Fury of Elune's effect.
+$moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
+$ttd|5.6|Time To Die of current target, in seconds.
+\|n||Newline.
+
+## Supported Icons
+Variable|Description
+---|---
+#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#wrath|Wrath
+#moonkinForm|Moonkin Form
+#starfire|Starfire
+#sunfire|Sunfire
+#moonfire|Moonfire
+#starsurge|Starsurge
+#starfall|Starfall
+#celestialAlignment|Celestial Alignment
+#solar<br>#eclipseSolar<br>#solarEclipse|Eclipse (Solar)
+#lunar<br>#eclipseLunar<br>#lunarEclipse|Eclipse (Lunar)
+#naturesBalance|Nature's Balance
+#woe<br>#warriorOfElune|Warrior of Elune
+#fon<br>#forceOfNature|Force of Nature
+#soulOfTheForest|Soul of the Forest
+#stellarFlare|Stellar Flare
+#foe<br>#furyOfElune|Fury of Elune
+#newMoon|New Moon
+#halfMoon|Half Moon
+#fullMoon|Full Moon
