@@ -80,3 +80,20 @@ _G.Global_TwintopResourceBar.chainLightning.targetsHit|3|Total number of targets
 _G.Global_TwintopResourceBar.icefury.maelstrom|32|Total amount of Maelstrom available from Icefury buffed Frost Shocks.
 _G.Global_TwintopResourceBar.icefury.stacks|4|Total number of Icefury stacks granting Maelstrom generation to Frost Shock.
 _G.Global_TwintopResourceBar.icefury.remaining|8.5|Duration remaining, in seconds, on the Icefury buff.
+
+
+# Balance Druid / Astral Power Bar Variables Available
+
+Variable|Example|Value
+---|---|---
+_G.Global_TwintopResourceBar.ttd|1.2|Time To Die on the current target, in seconds. "--" if disabled.
+_G.Global_TwintopResourceBar.resource.resource|10|Current Astral Power. Same as the value returned from WoW API.
+_G.Global_TwintopResourceBar.resource.casting|10|Current Astral Power incoming from the spell presently being hardcast.
+_G.Global_TwintopResourceBar.resource.passive|10|Passive Astral Power incoming from Fury of Elune and Nature's Balance.
+_G.Global_TwintopResourceBar.resource.furyOfElune|20|Total amount of Astral Power incoming from Fury of Elune.
+_G.Global_TwintopResourceBar.dots.sunfireCount|3|Total number of targets afflicted by your Sunfire.
+_G.Global_TwintopResourceBar.dots.moonfireCount|3|Total number of targets afflicted by your Moonfire.
+_G.Global_TwintopResourceBar.dots.stellarFlareCount|3|Total number of targets afflicted by your Stellar Flare.
+_G.Global_TwintopResourceBar.furyOfElune.astralPower|20|Total amount of Astral Power incoming from Fury of Elune.
+_G.Global_TwintopResourceBar.furyOfElune.ticks|4|Total number of Fury of Elune ticks remaining.
+_G.Global_TwintopResourceBar.furyOfElune.remaining|8.5|Duration remaining, in seconds, on the Fury of Elune.
