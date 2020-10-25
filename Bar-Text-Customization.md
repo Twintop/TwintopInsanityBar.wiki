@@ -49,6 +49,7 @@ $passive|10|Passive Insanity incoming. Includes incoming Insanity from Shadowfie
 $insanityPlusCasting<br>$resourcePlusCasting|20|Current + Casting Insanity total.
 $insanityPlusPassive<br>$resourcePlusPassive|20|Current + Passive Insanity total.
 $insanityTotal<br>$resourceTotal|30|Current + Passive + Casting Insanity total.
+$overcap<br>$insanityOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Insanity. **Logic variable only!**
 $damInsanity|40|Insanity from Death and Madness.
 $damTicks|2|Number of ticks left on Death and Madness.
 $mbInsanity|40|Insanity from Shadowfiend/Mindbender (per settings).
@@ -110,6 +111,7 @@ $passive|10|Passive Maelstrom incoming. **Currently always FALSE!**
 $maelstromPlusCasting<br>$resourcePlusCasting|20|Current + Casting Maelstrom total.
 $maelstromPlusPassive<br>$resourcePlusPassive|20|Current + Passive Maelstrom total.
 $maelstromTotal<br>$resourceTotal|30|Current + Passive + Casting Maelstrom total.
+$overcap<br>$maelstromOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Maelstrom. **Logic variable only!**
 $fsCount|1|Total number of targets afflicted by your Flame Shock.
 $ttd|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
