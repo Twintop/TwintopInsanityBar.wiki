@@ -1,7 +1,7 @@
 Twintop's Resource Bar allows for extensive customization of it's text with many variables, spell icons, and limited support for Boolean logic.
 
 # Boolean Logic
-Simple Boolean logic can be used on any of the variables listed above (not icons!). The general format for a simple if/else expression is:
+Simple Boolean logic can be used on any of the variables listed below (not icons!). The general format for a simple if/else expression is:
 
 `{$variable}[Printed if TRUE]`
 
