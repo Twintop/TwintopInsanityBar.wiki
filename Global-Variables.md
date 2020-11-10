@@ -37,7 +37,8 @@ end
 
 Variable|Example|Value
 ---|---|---
-_G.Global_TwintopResourceBar.ttd|1.2|Time To Die on the current target, in seconds. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.ttd<br>_G.Global_TwintopInsanityBar.ttd|1:23|Time To Die on the current target in MM:SS format. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current target in seconds. 0 if disabled.
 _G.Global_TwintopResourceBar.voidform.hungeringVoid.timeRemaining|1.2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Does not account for Crit %.
 _G.Global_TwintopResourceBar.voidform.hungeringVoid.voidBoltCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit %.
 _G.Global_TwintopResourceBar.voidform.hungeringVoid.timeRemainingAverage|1.2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
@@ -70,7 +71,8 @@ _G.Global_TwintopResourceBar.eternalCallToTheVoid.count|2|Total number of active
 
 Variable|Example|Value
 ---|---|---
-_G.Global_TwintopResourceBar.ttd|1.2|Time To Die on the current target, in seconds. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.ttd|1:23|Time To Die on the current target in MM:SS format. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current target in seconds. 0 if disabled.
 _G.Global_TwintopResourceBar.resource.resource|10|Current Maelstrom. Same as the value returned from WoW API.
 _G.Global_TwintopResourceBar.resource.casting|10|Current Maelstrom incoming from the spell presently being hardcast.
 _G.Global_TwintopResourceBar.resource.passive|10|Passive Maelstrom incoming. **This will currently always return 0.**
@@ -86,7 +88,8 @@ _G.Global_TwintopResourceBar.icefury.remaining|8.5|Duration remaining, in second
 
 Variable|Example|Value
 ---|---|---
-_G.Global_TwintopResourceBar.ttd|1.2|Time To Die on the current target, in seconds. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.ttd|1:23|Time To Die on the current target in MM:SS format. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current target in seconds. 0 if disabled.
 _G.Global_TwintopResourceBar.resource.resource|10|Current Astral Power. Same as the value returned from WoW API.
 _G.Global_TwintopResourceBar.resource.casting|10|Current Astral Power incoming from the spell presently being hardcast.
 _G.Global_TwintopResourceBar.resource.passive|10|Passive Astral Power incoming from Fury of Elune and Nature's Balance.
