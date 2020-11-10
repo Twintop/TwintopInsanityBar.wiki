@@ -71,7 +71,8 @@ $hvTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bol
 $vbCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit%.
 $hvAvgTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
 $vbAvgCasts|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit% for double duration extension gains.
-$ttd|5.6|Time To Die of current target, in seconds.
+$ttd|1:23|Time To Die of current target, in MM:SS format.
+$ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
 
 ## Supported Icons
@@ -116,7 +117,8 @@ $fsCount|1|Total number of targets afflicted by your Flame Shock.
 $ifStacks|4|Number of Icefury stacks allowing for instant-cast and Maelstrom generating Frost Shock casts remaining.
 $ifMaelstrom|4|Total Maelstrom from available Icefury instant-cast Frost Shock casts remaining.
 $ifTime|4|Time remaining on Icefury buff.
-$ttd|5.6|Time To Die of current target, in seconds.
+$ttd|1:23|Time To Die of current target, in MM:SS format.
+$ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
 
 ## Supported Icons
@@ -156,7 +158,14 @@ $foeAstralPower|1|Passive Astral Power incoming from Fury of Elune.
 $foeTicks|10|Number of ticks of Fury of Elune remaining.
 $foeTime|4.5|Amount of time remaining on Fury of Elune's effect.
 $moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
-$ttd|5.6|Time To Die of current target, in seconds.
+$eclispe|true/false|Are you currently in any Eclipse, Celestial Alignment, or Incarnation: Chosen of Elune. **Logic variable only!**
+$lunar<br>$lunarEclipse<br>$eclispeLunar|true/false|Are you currently in Eclipse (Lunar). **Logic variable only!**
+$solar<br>$solarEclipse<br>$eclispeSolar|true/false|Are you currently in Eclipse (Solar). **Logic variable only!**
+$celestialAlignment|true/false|Are you currently in/using Celestial Alignment or Incarnation: Chosen of Elune. **Logic variable only!**
+$moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
+$moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
+$ttd|1:23|Time To Die of current target, in MM:SS format.
+$ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
 
 ## Supported Icons
