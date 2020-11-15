@@ -159,11 +159,16 @@ $foeTicks|10|Number of ticks of Fury of Elune remaining.
 $foeTime|4.5|Amount of time remaining on Fury of Elune's effect.
 $moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
 $eclispe|true/false|Are you currently in any Eclipse, Celestial Alignment, or Incarnation: Chosen of Elune. **Logic variable only!**
+$eclipse Time|12.3|Remaining duration of Eclipse in seconds.
 $lunar<br>$lunarEclipse<br>$eclispeLunar|true/false|Are you currently in Eclipse (Lunar). **Logic variable only!**
 $solar<br>$solarEclipse<br>$eclispeSolar|true/false|Are you currently in Eclipse (Solar). **Logic variable only!**
 $celestialAlignment|true/false|Are you currently in/using Celestial Alignment or Incarnation: Chosen of Elune. **Logic variable only!**
 $moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
 $moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
+$oneths|true/false|Do you currently have either Oneth's Clear Vision or Oneth's Perception proc up. **Logic variable only!**
+$onethsClearVision|true/false|Do you currently have the Oneth's Clear Vision proc up. **Logic variable only!**
+$onethsPerception|true/false|Do you currently have the Oneth's Perception proc up. **Logic variable only!**
+$onethsTime|12.3|Remaining duration of an active Oneth's buff, in seconds.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
 $ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
@@ -179,7 +184,9 @@ Variable|Description
 #moonfire|Moonfire
 #starsurge|Starsurge
 #starfall|Starfall
+#eclipse|Current Eclipse icon out of Celestial Alignment, Incarnation: Chosen of Elune, Eclipse (Solar), and Eclipse (Lunar). If not active, defaults to Celestial Alignment
 #celestialAlignment|Celestial Alignment
+#ioce<br>#coe<br>#incarnation<br>#incarnationChosenOfElune|Incarnation: Chosen of Elune
 #solar<br>#eclipseSolar<br>#solarEclipse|Eclipse (Solar)
 #lunar<br>#eclipseLunar<br>#lunarEclipse|Eclipse (Lunar)
 #naturesBalance|Nature's Balance
@@ -191,3 +198,6 @@ Variable|Description
 #newMoon|New Moon
 #halfMoon|Half Moon
 #fullMoon|Full Moon
+#oneths|Currently active Oneth's proc, either Clear Vision or Perception. If not active, defaults to Oneth's Clear Vision
+#onethsClearVision|Oneth's Clear Vision
+#onethsPerception|Oneth's Perception
