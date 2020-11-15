@@ -71,6 +71,7 @@ $hvTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bol
 $vbCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit%.
 $hvAvgTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
 $vbAvgCasts|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit% for double duration extension gains.
+$s2m<br>$surrenderToMadness|true/false|Is Surrender to Madness currently spec'd. **Logic variable only!**
 $ttd|1:23|Time To Die of current target, in MM:SS format.
 $ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
@@ -95,6 +96,7 @@ Variable|Description
 #sf<br>#shadowfiend<br>#mindbender|Mindbender/Shadowfiend
 #ecttv<br>#tb|Eternal Call to the Void
 #loi|Lash of Insanity
+#s2m<br>#surrenderToMadness|Surrender to Madness
 #md<br>#massDispel|Mass Dispel
 
 # Elemental Shaman
