@@ -56,6 +56,10 @@ $mbInsanity|40|Insanity from Shadowfiend/Mindbender (per settings).
 $mbGcds|4|Number of GCDs left on Shadowfiend/Mindbender.
 $mbSwings|5|Number of swings left on Shadowfiend/Mindbender.
 $mbTime|6.0|Time left on Shadowfiend/Mindbender.
+$wfInsanity|40|Insanity from Wrathful Faerie and Wrathful Faerie Fermata (per settings).
+$wfGcds|4|Number of GCDs left on Wrathful Faerie (or Wrathful Faerie Fermata, whichever is longer).
+$wfProcs|5|Guessed number of Procs left on Wrathful Faerie (or Wrathful Faerie Fermata, whichever is higher).
+$wfTime|6.0|Time left on Wrathful Faerie (or Wrathful Faerie Fermata, whichever is longer).
 $cttvEquipped|true/false|Checks if you have Call to the Void equipped. **Logic variable only!**
 $ecttvCount|2|Number of active Void Tendrils and Void Lashers.
 $loiInsanity|15|Insanity from all Void Tendrils and Void Lashers.
@@ -94,6 +98,7 @@ Variable|Description
 #as<br>#auspiciousSpirits|Auspicious Spirits
 #sa<br>#shadowyApparition|Shadowy Apparition
 #sf<br>#shadowfiend<br>#mindbender|Mindbender/Shadowfiend
+#wf<br>#wrathfulFaerie|Wrathful Faerie
 #ecttv<br>#tb|Eternal Call to the Void
 #loi|Lash of Insanity
 #s2m<br>#surrenderToMadness|Surrender to Madness
@@ -203,3 +208,47 @@ Variable|Description
 #oneths|Currently active Oneth's proc, either Clear Vision or Perception. If not active, defaults to Oneth's Clear Vision
 #onethsClearVision|Oneth's Clear Vision
 #onethsPerception|Oneth's Perception
+
+# Marksmanship Hunter
+## Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
+$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$focus<br>$resource|10|Current Astral Power.
+$focusMax<br>$resourceMax|100|Maximum Astral Power. **When used as a logic variable, always TRUE!**
+$casting|10|Current Astral Power incoming from the spell presently being hardcast.
+$passive|10|Passive Focus incoming from regeneration (per settings).
+$focusPlusCasting<br>$resourcePlusCasting|20|Current + Casting Focus total.
+$focusPlusPassive<br>$resourcePlusPassive|20|Current + Passive Focus total.
+$focusTotal<br>$resourceTotal|30|Current + Passive + Casting Focus total.
+$overcap<br>$focusOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Focus. **Logic variable only!**
+$trueshotTime|12.3|Time remaining on your Trueshot buff.
+$serpentSting|true/false|Do you currently have Serpent Sting spec'd. **Logic variable only!**
+$ssCount|3|Total number of Serpent Stings active on targets.
+$ttd|1:23|Time To Die of current target, in MM:SS format.
+$ttdSeconds|5.6|Time To Die of current target, in seconds.
+\|n||Newline.
+
+## Supported Icons
+Variable|Description
+---|---
+#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#aMurderOfCrows|A Murder of Crows
+#aimedShot|Aimed Shot
+#arcaneShot|Arcane Shot
+#barrage|Barrage
+#burstingShot|Bursting Shot
+#chimaeraShot|Chimaera Shot
+#explosiveShot|Explosive Shot
+#killShot|Kill Shot
+#multiShot|Multi-Shot
+#rapidFire|Rapid Fire
+#revivePet|Revive Pet
+#scareBeast|Scare Beast
+#serpentSting|Serpent Sting
+#steadyShot|Steady Shot
+#trickShots|Trick Shots
+#trueshot|Trueshot
