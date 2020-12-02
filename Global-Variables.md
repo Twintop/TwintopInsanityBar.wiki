@@ -31,7 +31,7 @@ function()
 end
 ```
 
-# Shadow Priest / Insanity Bar Variables Available
+# Shadow Priest
 
 **NOTE:** The variable _G.Global_TwintopInsanityBar is deprecated. Unless otherwise denoted before, using _G.Global_TwintopInsanityBar or _G.Global_TwintopResourceBar will return the same values.
 
@@ -59,6 +59,15 @@ _G.Global_TwintopResourceBar.mindbender.insanity|10|Shadowfiend/Mindbender passi
 _G.Global_TwintopResourceBar.mindbender.gcds|5|Number of GCDs that Shadowfiend/Mindbender has until it despawns.
 _G.Global_TwintopResourceBar.mindbender.swings|5|Number of swings that Shadowfiend/Mindbender has until it despawns.
 _G.Global_TwintopResourceBar.mindbender.time|1.2|Amount of time in seconds that Shadowfiend/Mindbender has until it despawns.
+_G.Global_TwintopResourceBar.wrathfulFaerie.insanity|10|Wrathful Faerie plus Wrathful Faerie Fermata (if conduit is socketed) passive Insanity incoming. Value depends on settings.
+_G.Global_TwintopResourceBar.wrathfulFaerie.main.insanity|10|Wrathful Faerie passive Insanity incoming. Value depends on settings.
+_G.Global_TwintopResourceBar.wrathfulFaerie.main.gcds|5|Number of GCDs that Wrathful Faerie has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.main.procs|5|Estimated number of procs that Wrathful Faerie has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.main.time|1.2|Amount of time in seconds that Wrathful Faerie has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.fermata.insanity|10|Wrathful Faerie Fermata (if conduit is socketed) passive Insanity incoming. Value depends on settings.
+_G.Global_TwintopResourceBar.wrathfulFaerie.fermata.gcds|5|Number of GCDs that Wrathful Faerie Fermata (if conduit is socketed)has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.fermata.procs|5|Estimated number of procs that Wrathful Faerie Fermata (if conduit is socketed)has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.fermata.time|1.2|Amount of time in seconds that Wrathful Faerie Fermata (if conduit is socketed)has before the debuff ends.
 _G.Global_TwintopResourceBar.mindSear.targetsHit|5|Number of targets currently being hit by Mind Sear.
 _G.Global_TwintopResourceBar.deathAndMadness.insanity|10|Death and Madness passive Insanity incoming.
 _G.Global_TwintopResourceBar.deathAndMadness.ticks|2|Number of ticks remaining on Death and Madness.
@@ -67,7 +76,7 @@ _G.Global_TwintopResourceBar.eternalCallToTheVoid.ticks|10|Total number of ticks
 _G.Global_TwintopResourceBar.eternalCallToTheVoid.count|2|Total number of active Void Lashers and Void Tendrils.
 
 
-# Elemental Shaman / Malestrom Bar Variables Available
+# Elemental Shaman
 
 Variable|Example|Value
 ---|---|---
@@ -84,7 +93,7 @@ _G.Global_TwintopResourceBar.icefury.stacks|4|Total number of Icefury stacks gra
 _G.Global_TwintopResourceBar.icefury.remaining|8.5|Duration remaining, in seconds, on the Icefury buff.
 
 
-# Balance Druid / Astral Power Bar Variables Available
+# Balance Druid
 
 Variable|Example|Value
 ---|---|---
@@ -100,3 +109,15 @@ _G.Global_TwintopResourceBar.dots.stellarFlareCount|3|Total number of targets af
 _G.Global_TwintopResourceBar.furyOfElune.astralPower|20|Total amount of Astral Power incoming from Fury of Elune.
 _G.Global_TwintopResourceBar.furyOfElune.ticks|4|Total number of Fury of Elune ticks remaining.
 _G.Global_TwintopResourceBar.furyOfElune.remaining|8.5|Duration remaining, in seconds, on the Fury of Elune.
+
+
+# Marksmanship Hunter
+
+Variable|Example|Value
+---|---|---
+_G.Global_TwintopResourceBar.ttd.ttd|1:23|Time To Die on the current target in MM:SS format. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current target in seconds. 0 if disabled.
+_G.Global_TwintopResourceBar.resource.resource|10|Current Focus. Same as the value returned from WoW API.
+_G.Global_TwintopResourceBar.resource.casting|10|Current Focus incoming from the spell presently being hardcast.
+_G.Global_TwintopResourceBar.resource.passive|10|Passive Focus incoming from regeneration.
+_G.Global_TwintopResourceBar.dots.serpentSting|3|Total number of targets afflicted by your Serpent Sting.
