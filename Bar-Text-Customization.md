@@ -84,6 +84,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 Variable|Description
 ---|---
 #casting|The icon of the Insanity generating spell you are currently hardcasting.
+#spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #vf<br>#voidform|Voidform
 #vb<br>#voidBolt|Void Bolt
 #mb<br>#mindBlast|Mind Blast
@@ -132,6 +133,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 Variable|Description
 ---|---
 #casting|The icon of the Insanity generating spell you are currently hardcasting.
+#spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #chainLightning|Chain Lightning
 #elementalBlast|Elemental Blast
 #flameShock|Flame Shock
@@ -184,6 +186,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 Variable|Description
 ---|---
 #casting|The icon of the Insanity generating spell you are currently hardcasting.
+#spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #wrath|Wrath
 #moonkinForm|Moonkin Form
 #starfire|Starfire
@@ -226,6 +229,7 @@ $focusPlusPassive<br>$resourcePlusPassive|20|Current + Passive Focus total.
 $focusTotal<br>$resourceTotal|30|Current + Passive + Casting Focus total.
 $overcap<br>$focusOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Focus. **Logic variable only!**
 $trueshotTime|12.3|Time remaining on your Trueshot buff.
+$flayersMarkTime|12.3|Time remaining on your Flayer's Mark buff.
 $serpentSting|true/false|Do you currently have Serpent Sting spec'd. **Logic variable only!**
 $ssCount|3|Total number of Serpent Stings active on targets.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
@@ -236,6 +240,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 Variable|Description
 ---|---
 #casting|The icon of the Insanity generating spell you are currently hardcasting.
+#spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #aMurderOfCrows|A Murder of Crows
 #aimedShot|Aimed Shot
 #arcaneShot|Arcane Shot
@@ -243,6 +248,8 @@ Variable|Description
 #burstingShot|Bursting Shot
 #chimaeraShot|Chimaera Shot
 #explosiveShot|Explosive Shot
+#flayedShot|Flayed Shot
+#flayersMark|Flayer's Mark
 #killShot|Kill Shot
 #multiShot|Multi-Shot
 #rapidFire|Rapid Fire
