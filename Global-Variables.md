@@ -119,5 +119,22 @@ _G.Global_TwintopResourceBar.ttd.ttd|1:23|Time To Die on the current target in M
 _G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current target in seconds. 0 if disabled.
 _G.Global_TwintopResourceBar.resource.resource|10|Current Focus. Same as the value returned from WoW API.
 _G.Global_TwintopResourceBar.resource.casting|10|Current Focus incoming from the spell presently being hardcast.
-_G.Global_TwintopResourceBar.resource.passive|10|Passive Focus incoming from regeneration.
+_G.Global_TwintopResourceBar.resource.passive|10|Passive Focus incoming from passive sources (including regeneration).
+_G.Global_TwintopResourceBar.resource.regen|15|Passive Focus incoming from regeneration.
 _G.Global_TwintopResourceBar.dots.serpentSting|3|Total number of targets afflicted by your Serpent Sting.
+
+
+# Survival Hunter
+
+Variable|Example|Value
+---|---|---
+_G.Global_TwintopResourceBar.ttd.ttd|1:23|Time To Die on the current target in MM:SS format. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current target in seconds. 0 if disabled.
+_G.Global_TwintopResourceBar.resource.resource|10|Current Focus. Same as the value returned from WoW API.
+_G.Global_TwintopResourceBar.resource.casting|10|Current Focus incoming from the spell presently being hardcast.
+_G.Global_TwintopResourceBar.resource.passive|10|Passive Focus incoming from passive sources (including regeneration).
+_G.Global_TwintopResourceBar.resource.regen|15|Passive Focus incoming from regeneration.
+_G.Global_TwintopResourceBar.resource.termsOfEngagement|15|Passive Focus incoming from Terms of Engagement.
+_G.Global_TwintopResourceBar.dots.serpentSting|3|Total number of targets afflicted by your Serpent Sting.
+_G.Global_TwintopResourceBar.termsOfEngagement.focus|15|Passive Focus incoming from Terms of Engagement.
+_G.Global_TwintopResourceBar.termsOfEngagement.ticks|15|Number of ticks remaining on Terms of Engagement.
