@@ -230,7 +230,9 @@ $focusPlusPassive<br>$resourcePlusPassive|20|Current + Passive Focus total.
 $focusTotal<br>$resourceTotal|30|Current + Passive + Casting Focus total.
 $overcap<br>$focusOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Focus. **Logic variable only!**
 $trueshotTime|12.3|Time remaining on your Trueshot buff.
-$flayersMarkTime|12.3|Time remaining on your Flayer's Mark buff.
+$flayersMarkTime<br/>$flayersMark|12.3|Time remaining on your Flayer's Mark buff.
+$nesingwarysTime|2.3|Time remaining on your Nesingwary's Trapping Apparatus buff.
+$vigilTime|12.3|Time remaining on your Secrets of the Unblinking Vigil buff.
 $serpentSting|true/false|Do you currently have Serpent Sting spec'd. **Logic variable only!**
 $ssCount|3|Total number of Serpent Stings active on targets.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
@@ -253,6 +255,7 @@ Variable|Description
 #flayersMark|Flayer's Mark
 #killShot|Kill Shot
 #multiShot|Multi-Shot
+#nesingwarysTime|Nesingwary's Trapping Apparatus
 #rapidFire|Rapid Fire
 #revivePet|Revive Pet
 #scareBeast|Scare Beast
@@ -260,6 +263,7 @@ Variable|Description
 #steadyShot|Steady Shot
 #trickShots|Trick Shots
 #trueshot|Trueshot
+#vigil|Secrets of the Unblinking Vigil
 
 
 
@@ -286,6 +290,7 @@ $toeFocus|20|Focus from Terms of Engagement.
 $toeTicks|20|Ticks remaining on Terms of Engagement.
 $coordinatedAssaultTime|12.3|Time remaining on your Coordinated Assault buff.
 $flayersMarkTime|12.3|Time remaining on your Flayer's Mark buff.
+$nesingwarysTime|2.3|Time remaining on your Nesingwary's Trapping Apparatus buff.
 $serpentSting|true/false|Do you currently have Serpent Sting spec'd. **Logic variable only!**
 $ssCount|3|Total number of Serpent Stings active on targets.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
@@ -308,6 +313,7 @@ Variable|Description
 #flayersMark|Flayer's Mark
 #killShot|Kill Shot
 #mongooseBite|Mongoose Bite
+#nesingwarysTime|Nesingwary's Trapping Apparatus
 #raptorStrike|Raptor Strike
 #revivePet|Revive Pet
 #scareBeast|Scare Beast
