@@ -321,3 +321,56 @@ Variable|Description
 #steadyShot|Steady Shot
 #termsOfEngagement|Terms of Engagement
 #wingClip|Wing Clip
+
+
+
+
+
+
+# Beast Mastery Hunter
+## Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
+$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$focus<br>$resource|10|Current Astral Power.
+$focusMax<br>$resourceMax|100|Maximum Astral Power. **When used as a logic variable, always TRUE!**
+$casting|10|Current Astral Power incoming from the spell presently being hardcast.
+$passive|10|Passive Focus incoming from regeneration (per settings).
+$regen<br>$regenFocus<br>$focusRegen|15|Passive Focus incoming from regeneration (per settings) and Terms of Engagement.
+$focusPlusCasting<br>$resourcePlusCasting|20|Current + Casting Focus total.
+$focusPlusPassive<br>$resourcePlusPassive|20|Current + Passive Focus total.
+$focusTotal<br>$resourceTotal|30|Current + Passive + Casting Focus total.
+$barbedShotFocus|20|Focus from Barbed Shot.
+$barbedShotTicks|5|Ticks remaining on Barbed Shot focus generation.
+$barbedShotTime|2.3|Time remaining until the most recent Barbed Shot buff expires.
+$frenzyTime|12.3|Time remaining on your pet's Frenzy buff.
+$frenzyStacks|3|Current stack count on your pet's Frenzy buff.
+$flayersMarkTime|12.3|Time remaining on your Flayer's Mark buff.
+$nesingwarysTime|2.3|Time remaining on your Nesingwary's Trapping Apparatus buff.
+$ttd|1:23|Time To Die of current target, in MM:SS format.
+$ttdSeconds|5.6|Time To Die of current target, in seconds.
+\|n||Newline.
+
+## Supported Icons
+Variable|Description
+---|---
+#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
+#aMurderOfCrows|A Murder of Crows
+#arcaneShot|Arcane Shot
+#barrage|Barrage
+#bestialWrath|Bestial Wrath
+#chimaeraShot|Chimaera Shot
+#cobraShot|Cobra Shot
+#flayedShot|Flayed Shot
+#flayersMark|Flayer's Mark
+#frenzy|Frenzy
+#killCommand|Kill Command
+#killShot|Kill Shot
+#multiShot|Multi-Shot
+#nesingwarysTime|Nesingwary's Trapping Apparatus
+#revivePet|Revive Pet
+#scareBeast|Scare Beast
