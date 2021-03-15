@@ -230,6 +230,7 @@ $focusPlusPassive<br>$resourcePlusPassive|20|Current + Passive Focus total.
 $focusTotal<br>$resourceTotal|30|Current + Passive + Casting Focus total.
 $overcap<br>$focusOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Focus. **Logic variable only!**
 $trueshotTime|12.3|Time remaining on your Trueshot buff.
+$lockAndLoadTime|12.3|Time remaining on your Lock and Load proc.
 $flayersMarkTime<br/>$flayersMark|12.3|Time remaining on your Flayer's Mark buff.
 $nesingwarysTime|2.3|Time remaining on your Nesingwary's Trapping Apparatus buff.
 $vigilTime|12.3|Time remaining on your Secrets of the Unblinking Vigil buff.
@@ -264,10 +265,6 @@ Variable|Description
 #trickShots|Trick Shots
 #trueshot|Trueshot
 #vigil|Secrets of the Unblinking Vigil
-
-
-
-
 
 
 # Survival Hunter
@@ -321,10 +318,6 @@ Variable|Description
 #steadyShot|Steady Shot
 #termsOfEngagement|Terms of Engagement
 #wingClip|Wing Clip
-
-
-
-
 
 
 # Beast Mastery Hunter
