@@ -140,7 +140,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 ## Supported Icons
 Variable|Description
 ---|---
-#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#casting|The icon of the Maelstrom generating spell you are currently hardcasting.
 #spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #chainLightning|Chain Lightning
 #elementalBlast|Elemental Blast
@@ -197,7 +197,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 ## Supported Icons
 Variable|Description
 ---|---
-#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#casting|The icon of the Astral Power generating spell you are currently hardcasting.
 #spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #wrath|Wrath
 #moonkinForm|Moonkin Form
@@ -259,7 +259,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 ## Supported Icons
 Variable|Description
 ---|---
-#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#casting|The icon of the Focus generating spell you are currently hardcasting.
 #spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #aMurderOfCrows|A Murder of Crows
 #aimedShot|Aimed Shot
@@ -317,7 +317,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 ## Supported Icons
 Variable|Description
 ---|---
-#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#casting|The icon of the Focus generating spell you are currently hardcasting.
 #spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #aMurderOfCrows|A Murder of Crows
 #aimedShot|Aimed Shot
@@ -374,7 +374,7 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 ## Supported Icons
 Variable|Description
 ---|---
-#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#casting|The icon of the Focus generating spell you are currently hardcasting.
 #spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #aMurderOfCrows|A Murder of Crows
 #arcaneShot|Arcane Shot
@@ -429,7 +429,6 @@ $ttdSeconds|5.6|Time To Die of current target, in seconds.
 ## Supported Icons
 Variable|Description
 ---|---
-#casting|The icon of the Insanity generating spell you are currently hardcasting.
 #spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
 #ancientAftershock|Ancient Aftershock 
 #charge|Charge 
