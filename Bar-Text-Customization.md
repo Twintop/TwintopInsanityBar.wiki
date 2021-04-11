@@ -79,7 +79,7 @@ $hvTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bol
 $vbCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit%.
 $hvAvgTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Includes average Crit % for double duration extension gains.
 $vbAvgCasts|2|Time remaining in this Hungering Void's Voidform including Void Bolt extensions. Includes average Crit% for double duration extension gains.
-$s2m<br>$surrenderToMadness|true/false|Is Surrender to Madness currently spec'd. **Logic variable only!**
+$s2m<br>$surrenderToMadness|true/false|Is Surrender to Madness currently talented. **Logic variable only!**
 $ttd|1:23|Time To Die of current target, in MM:SS format.
 $ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
@@ -250,7 +250,7 @@ $lockAndLoadTime|12.3|Time remaining on your Lock and Load proc.
 $flayersMarkTime<br/>$flayersMark|12.3|Time remaining on your Flayer's Mark buff.
 $nesingwarysTime|2.3|Time remaining on your Nesingwary's Trapping Apparatus buff.
 $vigilTime|12.3|Time remaining on your Secrets of the Unblinking Vigil buff.
-$serpentSting|true/false|Do you currently have Serpent Sting spec'd. **Logic variable only!**
+$serpentSting|true/false|Do you currently have Serpent Sting talented. **Logic variable only!**
 $ssCount|3|Total number of Serpent Stings active on targets.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
 $ttdSeconds|5.6|Time To Die of current target, in seconds.
@@ -308,7 +308,7 @@ $toeTicks|20|Ticks remaining on Terms of Engagement.
 $coordinatedAssaultTime|12.3|Time remaining on your Coordinated Assault buff.
 $flayersMarkTime|12.3|Time remaining on your Flayer's Mark buff.
 $nesingwarysTime|2.3|Time remaining on your Nesingwary's Trapping Apparatus buff.
-$serpentSting|true/false|Do you currently have Serpent Sting spec'd. **Logic variable only!**
+$serpentSting|true/false|Do you currently have Serpent Sting talented. **Logic variable only!**
 $ssCount|3|Total number of Serpent Stings active on targets.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
 $ttdSeconds|5.6|Time To Die of current target, in seconds.
