@@ -152,8 +152,30 @@ _G.Global_TwintopResourceBar.resource.resource|10|Current Focus. Same as the val
 _G.Global_TwintopResourceBar.resource.casting|10|Current Focus incoming from the spell presently being hardcast.
 _G.Global_TwintopResourceBar.resource.passive|10|Passive Focus incoming from passive sources (including regeneration).
 _G.Global_TwintopResourceBar.resource.regen|15|Passive Focus incoming from regeneration.
-_G.Global_TwintopResourceBar.resource.barbedShot|15|Passive Focus incoming from Barbed Shot. **NYI**
+_G.Global_TwintopResourceBar.resource.barbedShot|15|Passive Focus incoming from Barbed Shot.
 _G.Global_TwintopResourceBar.barbedShot.count|2|Number of Barbed Shot buffs currently active on you.
 _G.Global_TwintopResourceBar.barbedShot.focus|15|Passive Focus incoming from Barbed Shot.
 _G.Global_TwintopResourceBar.barbedShot.ticks|15|Number of ticks remaining on Barbed Shot.
 _G.Global_TwintopResourceBar.barbedShot.remaining|2.3|Time remaining until the most recent Barbed Shot buff expires.
+
+
+# Arms Warrior
+
+Variable|Example|Value
+---|---|---
+_G.Global_TwintopResourceBar.ttd.ttd|1:23|Time To Die on the current target in MM:SS format. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current target in seconds. 0 if disabled.
+_G.Global_TwintopResourceBar.resource.resource|10|Current Rage. Same as the value returned from WoW API.
+_G.Global_TwintopResourceBar.resource.passive|10|Passive Rage incoming from passive sources.
+_G.Global_TwintopResourceBar.resource.ravager|35|Passive Rage incoming from Ravager.
+_G.Global_TwintopResourceBar.resource.ancientAftershock|6|Passive Rage incoming from Ancient Aftershock.
+_G.Global_TwintopResourceBar.resource.conquerorsBanner|10|Passive Rage incoming from Conqueror's Banner.
+_G.Global_TwintopResourceBar.dots.rendCount|1|Total number of targets afflicted by your Rend.
+_G.Global_TwintopResourceBar.dots.deepWoundsCount|3|Total number of targets afflicted by your Deep Wounds.
+_G.Global_TwintopResourceBar.ravager.rage|35|Passive Rage incoming from Ravager.
+_G.Global_TwintopResourceBar.ravager.ticks|15|Anticipated number of ticks remaining on Ravager.
+_G.Global_TwintopResourceBar.conquerorsBanner.rage|15|Passive Rage incoming from Conqueror's Banner.
+_G.Global_TwintopResourceBar.conquerorsBanner.ticks|15|Number of ticks remaining on Conqueror's Banner.
+_G.Global_TwintopResourceBar.ancientAftershock.rage|35|Passive Rage incoming from Ancient Aftershock.
+_G.Global_TwintopResourceBar.ancientAftershock.ticks|15|Number of ticks remaining on Ancient Aftershock.
+_G.Global_TwintopResourceBar.ancientAftershock.targetsHit|5|Number of targets expected to be stuck by the next tick of Ancient Aftershock.
