@@ -42,6 +42,10 @@ $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
 $haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
 $crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
 $mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
 $insanity<br>$resource|10|Current Insanity.
 $insanityMax<br>$resourceMax|100|Maximum Insanity. **When used as a logic variable, always TRUE!**
 $casting|10|Current Insanity incoming from the spell presently being hardcast.
@@ -113,6 +117,10 @@ $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
 $haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
 $crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
 $mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
 $maelstrom<br>$resource|10|Current Maelstrom.
 $maelstromMax<br>$resourceMax|100|Maximum Maelstrom. **When used as a logic variable, always TRUE!**
 $casting|10|Current Maelstrom incoming from the spell presently being hardcast.
@@ -152,6 +160,10 @@ $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
 $haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
 $crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
 $mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
 $astralPower<br>$resource|10|Current Astral Power.
 $astralPowerMax<br>$resourceMax|100|Maximum Astral Power. **When used as a logic variable, always TRUE!**
 $casting|10|Current Astral Power incoming from the spell presently being hardcast.
@@ -220,9 +232,13 @@ $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
 $haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
 $crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
 $mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
-$focus<br>$resource|10|Current Astral Power.
-$focusMax<br>$resourceMax|100|Maximum Astral Power. **When used as a logic variable, always TRUE!**
-$casting|10|Current Astral Power incoming from the spell presently being hardcast.
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
+$focus<br>$resource|10|Current Focus.
+$focusMax<br>$resourceMax|100|Maximum Focus. **When used as a logic variable, always TRUE!**
+$casting|10|Current Focus incoming from the spell presently being hardcast.
 $passive|10|Passive Focus incoming from regeneration (per settings).
 $regen<br>$regenFocus<br>$focusRegen|15|Passive Focus incoming from regeneration (per settings).
 $focusPlusCasting<br>$resourcePlusCasting|20|Current + Casting Focus total.
@@ -275,9 +291,13 @@ $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
 $haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
 $crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
 $mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
-$focus<br>$resource|10|Current Astral Power.
-$focusMax<br>$resourceMax|100|Maximum Astral Power. **When used as a logic variable, always TRUE!**
-$casting|10|Current Astral Power incoming from the spell presently being hardcast.
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
+$focus<br>$resource|10|Current Focus.
+$focusMax<br>$resourceMax|100|Maximum Focus. **When used as a logic variable, always TRUE!**
+$casting|10|Current Focus incoming from the spell presently being hardcast.
 $passive|10|Passive Focus incoming from regeneration (per settings).
 $regen<br>$regenFocus<br>$focusRegen|15|Passive Focus incoming from regeneration (per settings) and Terms of Engagement.
 $focusPlusCasting<br>$resourcePlusCasting|20|Current + Casting Focus total.
@@ -328,9 +348,13 @@ $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
 $haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
 $crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
 $mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
-$focus<br>$resource|10|Current Astral Power.
-$focusMax<br>$resourceMax|100|Maximum Astral Power. **When used as a logic variable, always TRUE!**
-$casting|10|Current Astral Power incoming from the spell presently being hardcast.
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
+$focus<br>$resource|10|Current Focus.
+$focusMax<br>$resourceMax|100|Maximum Focus. **When used as a logic variable, always TRUE!**
+$casting|10|Current Focus incoming from the spell presently being hardcast.
 $passive|10|Passive Focus incoming from regeneration (per settings).
 $regen<br>$regenFocus<br>$focusRegen|15|Passive Focus incoming from regeneration (per settings) and Terms of Engagement.
 $focusPlusCasting<br>$resourcePlusCasting|20|Current + Casting Focus total.
@@ -367,3 +391,64 @@ Variable|Description
 #nesingwarysTime|Nesingwary's Trapping Apparatus
 #revivePet|Revive Pet
 #scareBeast|Scare Beast
+
+
+# Arms Warrior
+## Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
+$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
+$rage<br>$resource|10|Current Rage.
+$rageMax<br>$resourceMax|100|Maximum Rage. **When used as a logic variable, always TRUE!**
+$passive|10|Passive Rage incoming from Ravager, Ancient Aftershock, or Conqueror's Banner.
+$ragePlusPassive<br>$resourcePlusPassive|20|Current + Passive Rage total.
+$rageTotal<br>$resourceTotal|30|Current + Passive + Casting Rage total.
+$rend|true/false|Do you currently have Rend talented. **Logic variable only!**
+$rendCount|3|Total number of Rend debuffs active on targets.
+$deepWoundsCount|3|Total number of Deep Wounds debuffs active on targets.
+$ravagerTicks|5|Number of expected ticks remaining on Ravager.
+$ravagerRage|35|Rage from Ravager.
+$ancientAftershockTicks|5|Number of ticks remaining on Ancient Aftershock.
+$ancientAftershockRage|35|Rage from Ancient Aftershock.
+$conquerorsBannerTicks|5|Number of ticks remaining on Conqueror's Banner.
+$conquerorsBannerRage|35|Rage from Conqueror's Banner.
+$covenantRage<br>$covenantAbilityRage|20|Rage from Ancient Aftershock or Conqueror's Banner, as appropriate.
+$covenantTicks<br>$covenantAbilityTicks|5|Number of ticks remaining on Ancient Aftershock or Conqueror's Banner, as appropriate.
+$suddenDeathTime|2.3|Time remaining on your Sudden Death proc.
+$ttd|1:23|Time To Die of current target, in MM:SS format.
+$ttdSeconds|5.6|Time To Die of current target, in seconds.
+\|n||Newline.
+
+## Supported Icons
+Variable|Description
+---|---
+#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
+#ancientAftershock|Ancient Aftershock 
+#charge|Charge 
+#cleave|Cleave 
+#condemn|Condemn 
+#conquerorsBanner|Conqueror's Banner 
+#covenantAbility|Covenant on-use Ability
+#deadlyCalm|Deadly Calm 
+#deepWounds|Deep Wounds 
+#execute|Execute 
+#ignorePain|Ignore Pain 
+#impendingVictory|Impending Victory 
+#massacre|Massacre 
+#mortalStrike|Mortal Strike 
+#ravager|Ravager 
+#rend|Rend 
+#shieldBlock|Shield Block 
+#skullsplitter|Skullsplitter 
+#slam|Slam 
+#spearOfBastion|Spear of Bastion 
+#victoryRush|Victory Rush 
+#whirlwind|Whirlwind 
