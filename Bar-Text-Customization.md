@@ -184,8 +184,6 @@ $eclipse Time|12.3|Remaining duration of Eclipse in seconds.
 $lunar<br>$lunarEclipse<br>$eclispeLunar|true/false|Are you currently in Eclipse (Lunar). **Logic variable only!**
 $solar<br>$solarEclipse<br>$eclispeSolar|true/false|Are you currently in Eclipse (Solar). **Logic variable only!**
 $celestialAlignment|true/false|Are you currently in/using Celestial Alignment or Incarnation: Chosen of Elune. **Logic variable only!**
-$moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
-$moonkinForm|true/false|Are you currently in Moonkin Form. **Logic variable only!**
 $oneths|true/false|Do you currently have either Oneth's Clear Vision or Oneth's Perception proc up. **Logic variable only!**
 $onethsClearVision|true/false|Do you currently have the Oneth's Clear Vision proc up. **Logic variable only!**
 $onethsPerception|true/false|Do you currently have the Oneth's Perception proc up. **Logic variable only!**
