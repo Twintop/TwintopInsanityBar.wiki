@@ -71,8 +71,11 @@ $loiTicks|5|Number of ticks remaining for all active Void Tendrils and Void Lash
 $asInsanity|10|Insanity from Auspicious Spirits.
 $asCount|5|Number of Auspicious Spirits in flight towards targets.
 $swpCount|5|Total number of targets afflicted by your Shadow Word: Pain.
+$swpTime|2.3|Time remaining on Shadow Word: Pain on your current target.
 $vtCount|5|Total number of targets afflicted by your Vampiric Touch.
+$vtTime|2.3|Time remaining on Vampiric Touch on your current target.
 $dpCount|1|Total number of targets afflicted by your Devouring Plague.
+$dpTime|2.3|Time remaining on Devouring Plague on your current target.
 $mdTime|5.6|Time remaining on Mind Devourer buff, in seconds.
 $vfTime|12.3|Duration remaining of Voidform, in seconds.
 $hvTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Does not account for Crit %.
@@ -130,9 +133,12 @@ $maelstromPlusPassive<br>$resourcePlusPassive|20|Current + Passive Maelstrom tot
 $maelstromTotal<br>$resourceTotal|30|Current + Passive + Casting Maelstrom total.
 $overcap<br>$maelstromOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Maelstrom. **Logic variable only!**
 $fsCount|1|Total number of targets afflicted by your Flame Shock.
+$fsTime|2.3|Time remaining on Flame Shock on your current target.
 $ifStacks|4|Number of Icefury stacks allowing for instant-cast and Maelstrom generating Frost Shock casts remaining.
 $ifMaelstrom|4|Total Maelstrom from available Icefury instant-cast Frost Shock casts remaining.
 $ifTime|4|Time remaining on Icefury buff.
+$skStacks|Number of Stormkeeper stacks remaining.
+$skTime|Time remaining on Stormkeeper buff.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
 $ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
@@ -151,6 +157,7 @@ Variable|Description
 #lavaBurst|Lava Burst
 #lightningBolt|Lightning Bolt
 #lightningShield|Lightning Shield
+#stormkeeper|Stormkeeper
 
 # Balance Druid
 ## Variables
@@ -173,8 +180,11 @@ $astralPowerPlusPassive<br>$resourcePlusPassive|20|Current + Passive Astral Powe
 $astralPowerTotal<br>$resourceTotal|30|Current + Passive + Casting Astral Power total.
 $overcap<br>$astralPowerOvercap<br>$resourceOverap|true/false|Is the current cast going to push you over maximum Astral Power. **Logic variable only!**
 $sunfireCount|3|Total number of targets afflicted by your Sunfire.
+$sunfireTime|2.3|Time remaining on Sunfire on your current target.
 $moonfireCount|3|Total number of targets afflicted by your Moonfire.
+$moonfireTime|2.3|Time remaining on Moonfire on your current target.
 $stellarFlareCount|3|Total number of targets afflicted by your Stellar Flare.
+$stellarFlareTime|2.3|Time remaining on Stellar Flare on your current target.
 $foeAstralPower|1|Passive Astral Power incoming from Fury of Elune.
 $foeTicks|10|Number of ticks of Fury of Elune remaining.
 $foeTime|4.5|Amount of time remaining on Fury of Elune's effect.
@@ -250,6 +260,7 @@ $nesingwarysTime|2.3|Time remaining on your Nesingwary's Trapping Apparatus buff
 $vigilTime|12.3|Time remaining on your Secrets of the Unblinking Vigil buff.
 $serpentSting|true/false|Do you currently have Serpent Sting talented. **Logic variable only!**
 $ssCount|3|Total number of Serpent Stings active on targets.
+$ssTime|2.3|Time remaining on Serpent Sting on your current target.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
 $ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
@@ -308,6 +319,7 @@ $flayersMarkTime|12.3|Time remaining on your Flayer's Mark buff.
 $nesingwarysTime|2.3|Time remaining on your Nesingwary's Trapping Apparatus buff.
 $serpentSting|true/false|Do you currently have Serpent Sting talented. **Logic variable only!**
 $ssCount|3|Total number of Serpent Stings active on targets.
+$ssTime|2.3|Time remaining on Serpent Sting on your current target.
 $ttd|1:23|Time To Die of current target, in MM:SS format.
 $ttdSeconds|5.6|Time To Die of current target, in seconds.
 \|n||Newline.
@@ -410,7 +422,9 @@ $ragePlusPassive<br>$resourcePlusPassive|20|Current + Passive Rage total.
 $rageTotal<br>$resourceTotal|30|Current + Passive + Casting Rage total.
 $rend|true/false|Do you currently have Rend talented. **Logic variable only!**
 $rendCount|3|Total number of Rend debuffs active on targets.
+$rendTime|2.3|Time remaining on Rend on your current target.
 $deepWoundsCount|3|Total number of Deep Wounds debuffs active on targets.
+$deepWoundsTime|2.3|Time remaining on Deep Wounds on your current target.
 $ravagerTicks|5|Number of expected ticks remaining on Ravager.
 $ravagerRage|35|Rage from Ravager.
 $ancientAftershockTicks|5|Number of ticks remaining on Ancient Aftershock.
