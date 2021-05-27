@@ -112,6 +112,89 @@ Variable|Description
 #s2m<br>#surrenderToMadness|Surrender to Madness
 #md<br>#massDispel|Mass Dispel
 
+
+# Holy Priest
+## Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
+$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
+$mana<br>$resource|37k|Current Mana.
+$manaPercent<br>$resourcePercent|98.6|Current Mana Percentage.
+$manaMax<br>$resourceMax|50k|Maximum Mana.
+$casting|-1.8k|Mana from Hardcasting Spells.
+$passive|3.3k|Mana from Passive Sources.
+$manaPlusCasting<br>$resourcePlusCasting|30.9k|Current + Casting Mana Total.
+$manaPlusPassive<br>$resourcePlusPassive|40.5k|Current + Passive Mana Total.
+$manaTotal<br>$resourceTotal|35.1k|Current + Passive + Casting Mana Total.
+$hwChastiseTime<br>$chastiseTime<br>$holyWordChastiseTime|5.6|Time left on Holy Word: Chastise's cooldown.
+$hwSanctifyTime<br>$sanctifyTime<br>$holyWordSanctifyTime|5.6|Time left on Holy Word: Sanctify's cooldown.
+$hwSerenityTime<br>$serenityTime<br>$holyWordSerenityTime|5.6|Time left on Holy Word: Serenity's cooldown.
+$apotheosisTime|5.6|Time remaining on Apotheosis.
+$solStacks|2|Number of Surge of Light stacks.
+$solTime|5.6|Time left on Surge of Light.
+$fcEquipped|true/false|Checks if you have Flash Concentration equipped. **Logic variable only!**
+$fcStacks|5|Number of Flash Concentration stacks.
+$fcTime|5.6|Time left on Flash Concentration.
+$sohMana|2.3k|Mana from Symbol of Hope.
+$sohTime|5.6|Time left on Symbol of Hope.
+$sohTicks|4|Number of ticks left from Symbol of Hope.
+$innervateMana|2.3k|Passive mana regen while Innervate is active.
+$innervateTime|5.6|Time left on Innervate.
+$mttMana|2k|Bonus passive mana regen while Mana Tide Totem is active.
+$mttTime|5.6|Time left on Mana Tide Totem.
+$wfMana|2.3k|Mana from Wrathful Faerie (per settings).
+$wfGcds|4|Number of GCDs left on Wrathful Faerie.
+$wfProcs|5|Number of Procs left on Wrathful Faerie.
+$wfTime|6.0|Time left on Wrathful Faerie.
+$pscMana|8k|Mana while channeling of Potion of Spiritual Clarity.
+$pscTicks|4|Number of ticks left channeling Potion of Spiritual Clarity.
+$pscTime|5.6|Amount of time, in seconds, remaining of your channel of Potion of Spiritual Clarity.
+$potionCooldown|1:28|How long, in seconds, is left on your potion's cooldown in MM:SS format.
+$potionCooldownSeconds|128.5|How long, in seconds, is left on your potion's cooldown in seconds.
+$swpCount|5|Number of Shadow Word: Pains active on targets.
+$swpTime|2.3|Time remaining on Shadow Word: Pain on your current target.
+$ttd|1:23|Time To Die of current target in MM:SS format.
+$ttdSeconds|5.6|Time To Die of current target in seconds.
+\|n||Newline.
+
+## Supported Icons
+Variable|Description
+---|---
+#casting|The icon of the Insanity generating spell you are currently hardcasting.
+#spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
+#apotheosis|Apotheosis
+#bh<br>#bindingHeal|Binding Heal
+#coh<br>#circleOfHealing|Circle of Healing
+#fc<br>#flashConcentration|Flash Concentration
+#flashHeal|Flash Heal
+#ha<br>#harmoniousApparatus|Harmonious Apparatus
+#heal|Heal
+#hf<br>#holyFire|Holy Fire
+#ho<br>#holyOration|Holy Oration
+#hwChastise<br>#chastise<br>#holyWordChastise|Holy Word: Chastise
+#hwSanctify<br>#sanctify<br>#holyWordSanctify|Holy Word: Sanctify
+#hwSerenity<br>#serenity<br>#holyWordSerenity|Holy Word: Serenity
+#innervate|Innervate
+#lotn<br>#lightOfTheNaaru|Light of the Naaru
+#mtt<br>#manaTideTotem|Mana Tide Totem
+#poh<br>#prayerOfHealing|Prayer of Healing
+#pom<br>#prayerOfMending|Prayer of Mending
+#renew|Renew
+#smite|Smite
+#soh<br>#symbolOfHope|Symbol of Hope
+#sol<br>#surgeOfLight|Surge of Light
+#wf<br>#wrathfulFaerie|Wrathful Faerie
+#psc<br>#potionOfSpiritualClarity|Potion of Spiritual Clarity
+#swp<br>#shadowWordPain|Shadow Word: Pain
+
+
 # Elemental Shaman
 ## Variables
 Variable|Example|Description
