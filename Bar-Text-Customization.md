@@ -77,6 +77,7 @@ $vtTime|2.3|Time remaining on Vampiric Touch on your current target.
 $dpCount|1|Total number of targets afflicted by your Devouring Plague.
 $dpTime|2.3|Time remaining on Devouring Plague on your current target.
 $mdTime|5.6|Time remaining on Mind Devourer buff, in seconds.
+$tofTime|5.6|Time remaining on Twist of Fate buff, in seconds.
 $vfTime|12.3|Duration remaining of Voidform, in seconds.
 $hvTime|12.3|Time remaining in this Hungering Void's Voidform including Void Bolt extensions, in seconds. Does not account for Crit %.
 $vbCasts|2|Number of Void Bolt casts remaining during this Hungering Void's Voidform. Does not account for Crit%.
@@ -103,6 +104,7 @@ Variable|Description
 #vt<br>#vampiricTouch|Vampiric Touch
 #dp<br>#devouringPlague|Devouring Plague
 #mDev<br>#mindDevourer|Mind Devourer
+#tof<br>#twistOfFate|Twist of Fate
 #as<br>#auspiciousSpirits|Auspicious Spirits
 #sa<br>#shadowyApparition|Shadowy Apparition
 #sf<br>#shadowfiend<br>#mindbender|Mindbender/Shadowfiend
@@ -545,4 +547,60 @@ Variable|Description
 #slam|Slam 
 #spearOfBastion|Spear of Bastion 
 #victoryRush|Victory Rush 
-#whirlwind|Whirlwind 
+#whirlwind|Whirlwind
+
+
+# Havoc Demon Hunter
+## Variables
+Variable|Example|Description
+---|---|---
+$gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
+$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
+$isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
+$isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
+$isVenthyr|true/false|Is the character a member of the Venthyr Covenant? **Logic variable only!**
+$fury<br>$resource|10|Current Fury.
+$furyMax<br>$resourceMax|100|Maximum Fury. **When used as a logic variable, always TRUE!**
+$passive|10|Passive Fury incoming from Ravager, Ancient Aftershock, or Conqueror's Banner.
+$furyPlusPassive<br>$resourcePlusPassive|20|Current + Passive Fury total.
+$furyTotal<br>$resourceTotal|30|Current + Passive + Casting Fury total.
+$metaTime<br />$metamorphosisTime|3.4|Time remaining on your Demon Form (Metamorphosis) buff.
+$bhFury|35|Fury from Burning Hatred (if talented).
+$iaTicks<br />$bhTicks|5|Number of ticks remaining on Immolation Aura / Burning Hatred.
+$iaTime<br />$bhTime|3.4|Time remaining on Immolation Aura / Burning Hatred.
+$ucTime<br />$bhTime|3.4|Time remaining on Unbound Chaos.
+$preparedFury|35|Fury from Burning Hatred (if talented).
+$preparedTicks|5|Number of ticks remaining on Prepared (if talented).
+$preparedTime|3.4|Time remaining on Prepared (if talented).
+$ttd|1:23|Time To Die of current target, in MM:SS format.
+$ttdSeconds|5.6|Time To Die of current target, in seconds.
+\|n||Newline.
+
+## Supported Icons
+Variable|Description
+---|---
+#spell_SPELLID_|Any spell's icon available via it's spell ID. E.g.: #spell_2691_
+#annihilation|Annihilation
+#bladeDance|Blade Dance
+#blindFury|Blind Fure
+#bh<br />#burningHatred|Burning Hatred
+#chaosNova|Chaos Nova
+#chaosStrike|Chaos Strike
+#deathSweep|Death Sweep
+#demonicAppetite|Demonic Appetite
+#demonsBite|Demon's Bite
+#eyeBeam|Eye Beam
+#felBlade|Fel Blade
+#felEruption|Fel Eruption
+#firstBlood|First Blood
+#glaiveTempest|Glaive Tempest
+#immolationAura|Immolation Aura
+#meta<br />#metamorphosis|Metamorphosis
+#momentum|Momentum
+#prepared|Prepared
+#trailOfRuin|Trail of Ruin
+#unboundChaos|Unbound Chaos
+#unleashedPower|Unleashed Power
