@@ -78,6 +78,34 @@ _G.Global_TwintopResourceBar.eternalCallToTheVoid.ticks|10|Total number of ticks
 _G.Global_TwintopResourceBar.eternalCallToTheVoid.count|2|Total number of active Void Lashers and Void Tendrils.
 
 
+# Holy Priest
+
+Variable|Example|Value
+---|---|---
+_G.Global_TwintopResourceBar.ttd.ttd|1:23|Time To Die on the current enemy target in MM:SS format. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current enemy target in seconds. 0 if disabled.
+_G.Global_TwintopResourceBar.resource.passive|10000|Passive Mana incoming from all sources other than regen.
+_G.Global_TwintopResourceBar.resource.wrathfulFaerie|1500|Passive Mana incoming from Wrathful Faerie and Fermata.
+_G.Global_TwintopResourceBar.resource.potionOfSpiritualClarity|6000|Passive Mana incoming from a channeled Potion of Spiritual Clarity (includes passive mana regen).
+_G.Global_TwintopResourceBar.resource.manaTideTotem|3500|Passive Mana incoming from Mana Tide Totem.
+_G.Global_TwintopResourceBar.resource.innervate|2500|Passive Mana regen while you have Innervate up.
+_G.Global_TwintopResourceBar.resource.symbolOfHope|3125|Passive Mana regen while you have Symbol of Hope on you. If your own, includes passive mana regen.
+_G.Global_TwintopResourceBar.wrathfulFaerie.mana|1500|Passive Mana incoming from Wrathful Faerie and Fermata.
+_G.Global_TwintopResourceBar.wrathfulFaerie.main.mana|1000|Wrathful Faerie passive Mana incoming.
+_G.Global_TwintopResourceBar.wrathfulFaerie.main.gcds|5|Number of GCDs that Wrathful Faerie has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.main.procs|5|Estimated number of procs that Wrathful Faerie has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.main.time|1.2|Amount of time in seconds that Wrathful Faerie has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.fermata.insanity|500|Wrathful Faerie Fermata (if conduit is socketed) passive Mana incoming.
+_G.Global_TwintopResourceBar.wrathfulFaerie.fermata.gcds|5|Number of GCDs that Wrathful Faerie Fermata (if conduit is socketed)has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.fermata.procs|5|Estimated number of procs that Wrathful Faerie Fermata (if conduit is socketed)has before the debuff ends.
+_G.Global_TwintopResourceBar.wrathfulFaerie.fermata.time|1.2|Amount of time in seconds that Wrathful Faerie Fermata (if conduit is socketed)has before the debuff ends.
+_G.Global_TwintopResourceBar.potionOfSpiritualClarity.mana|6000|Passive Mana incoming from Potion of Spiritual Clarity.
+_G.Global_TwintopResourceBar.potionOfSpiritualClarity.ticks|5|Number of ticks remaining on Potion of Spiritual Clarity.
+_G.Global_TwintopResourceBar.symbolOfHope.mana|6000|Passive Mana incoming from Symbol of Hope.
+_G.Global_TwintopResourceBar.symbolOfHope.ticks|5|Number of ticks remaining on Symbol of Hope.
+_G.Global_TwintopResourceBar.dots.swpCount|5|Total number of targets afflicted by your Shadow Word: Pain.
+
+
 # Elemental Shaman
 
 Variable|Example|Value
@@ -179,3 +207,21 @@ _G.Global_TwintopResourceBar.conquerorsBanner.ticks|15|Number of ticks remaining
 _G.Global_TwintopResourceBar.ancientAftershock.rage|35|Passive Rage incoming from Ancient Aftershock.
 _G.Global_TwintopResourceBar.ancientAftershock.ticks|15|Number of ticks remaining on Ancient Aftershock.
 _G.Global_TwintopResourceBar.ancientAftershock.targetsHit|5|Number of targets expected to be stuck by the next tick of Ancient Aftershock.
+
+
+# Havoc Demon Hunter
+
+Variable|Example|Value
+---|---|---
+_G.Global_TwintopResourceBar.ttd.ttd|1:23|Time To Die on the current target in MM:SS format. "--" if disabled.
+_G.Global_TwintopResourceBar.ttd.seconds|1.2|Time To Die on the current target in seconds. 0 if disabled.
+_G.Global_TwintopResourceBar.resource.resource|10|Current Fury. Same as the value returned from WoW API.
+_G.Global_TwintopResourceBar.resource.passive|10|Passive Fury incoming from all sources.
+_G.Global_TwintopResourceBar.resource.burningHatred|35|Passive Rage incoming from Burning Hatred.
+_G.Global_TwintopResourceBar.resource.prepared|6|Passive Rage incoming from Prepared.
+_G.Global_TwintopResourceBar.burningHatred.rage|35|Passive Rage incoming from Burning Hatred.
+_G.Global_TwintopResourceBar.burningHatred.ticks|15|Number of ticks remaining on Burning Hatred.
+_G.Global_TwintopResourceBar.burningHatred.time|2.3|Time remaining on Burning Hatred.
+_G.Global_TwintopResourceBar.prepared.rage|35|Passive Rage incoming from Prepared.
+_G.Global_TwintopResourceBar.prepared.ticks|15|Number of ticks remaining on Prepared.
+_G.Global_TwintopResourceBar.prepared.time|2.3|Time remaining on Prepared.
