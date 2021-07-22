@@ -39,9 +39,11 @@ Then, when you are in Voidform, the text will read:
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
@@ -120,9 +122,11 @@ Variable|Description
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
@@ -202,9 +206,11 @@ Variable|Description
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
@@ -249,9 +255,11 @@ Variable|Description
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
@@ -322,9 +330,11 @@ Variable|Description
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
@@ -382,9 +392,11 @@ Variable|Description
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
@@ -440,9 +452,11 @@ Variable|Description
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
@@ -493,9 +507,11 @@ Variable|Description
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
@@ -555,9 +571,11 @@ Variable|Description
 Variable|Example|Description
 ---|---|---
 $gcd|1.25|Current GCD. **When used as a logic variable, always TRUE!**
-$haste|1.30|Current Haste %. **When used as a logic variable, always TRUE!**
-$crit|1.20|Current Crit %. **When used as a logic variable, always TRUE!**
-$mastery|1.10|Current Mastery %. **When used as a logic variable, always TRUE!**
+$haste|21.43|Current Haste %. **When used as a logic variable, always TRUE!**
+$crit|25.12|Current Crit %. **When used as a logic variable, always TRUE!**
+$mastery|12.23|Current Mastery %. **When used as a logic variable, always TRUE!**
+$vers<br />$versatility<br />$oVers|2.36|Current Offensive (damage increase) Versatility %. **When used as a logic variable, always TRUE!**
+$dVers|1.18|Current Defensive (damage reduction) Versatility %. **When used as a logic variable, always TRUE!**
 $isKyrian|true/false|Is the character a member of the Kyrian Covenant? **Logic variable only!**
 $isNecrolord|true/false|Is the character a member of the Necrolord Covenant? **Logic variable only!**
 $isNightFae|true/false|Is the character a member of the Night Fae Covenant? **Logic variable only!**
