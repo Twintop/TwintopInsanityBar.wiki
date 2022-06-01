@@ -34,6 +34,20 @@ Then, when you are in Voidform, the text will read:
 
 `ELSE - We are in Voidform` 
 
+## Expressions
+
+Support for expressions was added in 9.2.5.0-release and works side-by-side with the above simple TRUE/FALSE logic. Expressions allow for full equations (`+`, `-`, `*`, `/`) and value comparisons operators (`>`, `>=`, `<`, `<=`, `=`, `!=`) when performing logic tests. 
+
+**Examples**
+
+If we want to have text show up only when Shadow Word: Pain has less than 5sec left on it:
+
+`{$swpTime<5}[Refresh #swp]`
+
+If we want to have the same text to show up only when we are not in Voidform:
+
+`{$swpTime<5&!$vfTime}[Refresh #swp]` or `{$swpTime<5&$vfTime=0}[Refresh #swp]`, both are equivalent.
+
 # Shadow Priest
 ## Variables
 Variable|Example|Description
