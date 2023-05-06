@@ -1,5 +1,3 @@
-# THIS HAS NOT BEEN UPDATED FOR DRAGONFLIGHT! USE THE VARIABLES IN-GAME IN THE OPTIONS MENU
-
 Twintop's Resource Bar allows for extensive customization of it's text with many variables, spell icons, and limited support for Boolean logic.
 
 # Boolean Logic
@@ -49,6 +47,8 @@ If we want to have text show up only when Shadow Word: Pain has less than 5sec l
 If we want to have the same text to show up only when we are not in Voidform:
 
 `{$swpTime<5&!$vfTime}[Refresh #swp]` or `{$swpTime<5&$vfTime=0}[Refresh #swp]`, both are equivalent.
+
+# THIS HAS NOT BEEN UPDATED FOR DRAGONFLIGHT! USE THE VARIABLES IN-GAME IN THE OPTIONS MENU
 
 # Shadow Priest
 ## Variables
