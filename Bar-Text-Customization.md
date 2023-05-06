@@ -1,3 +1,5 @@
+# THIS HAS NOT BEEN UPDATED FOR DRAGONFLIGHT! USE THE VARIABLES IN-GAME IN THE OPTIONS MENU
+
 Twintop's Resource Bar allows for extensive customization of it's text with many variables, spell icons, and limited support for Boolean logic.
 
 # Boolean Logic
