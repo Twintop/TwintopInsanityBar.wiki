@@ -1,4 +1,4 @@
-# Twintop's Resource Bar Bar Text Processing System
+# Bar Text Processing System
 
 This document provides a detailed diagram of how bar text processing works in the Twintop's Resource Bar addon.
 
@@ -128,30 +128,45 @@ flowchart TB
     RECURSE --> GFBTC
 ```
 
-## Frame Resolution: `GetBarTextFrame()`
+## Frame Resolution: `GetBarTextFrame()` and `CreateBarTextFrames()`
+
+Frame resolution is split across two functions:
+
+- **`GetBarTextFrame()`** (in each ClassModule) resolves class-specific bar frames (primary, health, mana, combo points, stagger, defensives, etc.).
+- **`CreateBarTextFrames()`** (in Functions/BarText.lua) handles special cases (`UIParent`, `AllComboPoints`) and the `_G` fallback **before** calling `GetBarTextFrame()`.
 
 ```mermaid
 flowchart TB
-    subgraph "📍 Frame Reference Resolution"
-        INPUT["relativeToFrame string<br/>e.g., 'Resource', 'ComboPoint1'"]
-        INPUT --> STRIP["Strip underscores"]
-        STRIP --> MATCH{"Match frame type"}
+    subgraph "📍 CreateBarTextFrames() — Special Cases"
+        INPUT["relativeToFrame string<br/>e.g., 'Resource', 'UIParent', 'ComboPoint1'"]
+        INPUT --> SPECIAL{"Special case?"}
+        SPECIAL -->|"'UIParent'"| UI["UIParent frame<br/>(always valid, always visible)"]
+        SPECIAL -->|"'AllComboPoints'"| ALLCP["Skip (no single frame)"]
+        SPECIAL -->|"Other"| GBTF["GetBarTextFrame(relativeToFrame)"]
+        GBTF --> RESULT{"frame returned?"}
+        RESULT -->|"nil"| GLOBAL["Fallback: _G['TwintopResourceBarFrame_'..name]"]
+        RESULT -->|"frame"| RETURN["Use returned frame"]
+    end
+
+    subgraph "🔍 GetBarTextFrame() — Class-Specific Resolution"
+        STRIP["Strip underscores"] --> MATCH{"Match frame type"}
         
-        MATCH -->|"'Resource' or 'ResourceBar'"| PRI["barGroups.primary:GetNode(1):GetResourceFrame()"]
+        MATCH -->|"'Resource' / 'ResourceBar'"| PRI["barGroups.primary:GetNode(1):GetResourceFrame()"]
         MATCH -->|"'HealthBar'"| HEALTH["barGroups.health:GetNode(1):GetResourceFrame()"]
         MATCH -->|"'ManaBar'"| MANA["barGroups.mana:GetNode(1):GetResourceFrame()"]
-        MATCH -->|"'ComboPointN'"| CP["Extract N<br/>barGroups.secondary:GetNode(N):GetResourceFrame()"]
-        MATCH -->|"'UIParent'"| UI["UIParent frame<br/>(always valid, always visible)"]
-        MATCH -->|"No match"| GLOBAL["_G['TwintopResourceBarFrame_'..name]"]
+        MATCH -->|"'ComboPointN'"| CP["barGroups.secondary/defensives:GetNode(N):GetResourceFrame()"]
+        MATCH -->|"Class-specific frames"| CUSTOM["e.g. 'StaggerBar' (Monk)<br/>'IgnorePain*', 'ShieldBlock*' (Warrior)"]
+        MATCH -->|"No match"| NIL["Return nil, true, false"]
         
-        PRI --> RETURN["Return (frame, isEnabled, isVisible)"]
-        HEALTH --> RETURN
-        MANA --> RETURN
-        CP --> RETURN
-        UI --> RETURN
-        GLOBAL --> RETURN
+        PRI --> RET["Return (frame, isEnabled, isVisible)"]
+        HEALTH --> RET
+        MANA --> RET
+        CP --> RET
+        CUSTOM --> RET
     end
 ```
+
+> **Note:** Each class module implements its own `GetBarTextFrame()` with only the frame types that class uses. For example, Priest handles `Resource`, `HealthBar`, and `ManaBar`; Warrior handles `Resource`, `HealthBar`, `IgnorePain*`, `ShieldBlock*`, and `ComboPointN` (for defensives); Monk handles `Resource`, `HealthBar`, and `StaggerBar`.
 
 ## Variable Validation: `IsValidVariableForSpec()`
 
@@ -166,7 +181,7 @@ flowchart TB
         BASEMATCH -->|"No"| SPEC["Spec-specific check"]
         
         subgraph "📊 Base Variables (Always Valid)"
-            BASEVARS["$crit, $critPercent, $critRating<br/>$mastery, $masteryPercent, $masteryRating<br/>$haste, $hastePercent, $hasteRating<br/>$vers, $versatility, $versRating, $dVers<br/>$gcd<br/>$int, $intellect, $agi, $str, $stam"]
+            BASEVARS["$crit, $critPercent, $critRating<br/>$mastery, $masteryPercent, $masteryRating<br/>$haste, $hastePercent, $hasteRating<br/>$vers, $versatility, $oVers,<br/>$versPercent, $versatilityPercent, $oVersPercent<br/>$dVers, $dversPercent<br/>$versRating, $versatilityRating, $dVersRating<br/>$gcd<br/>$int, $intellect, $agi, $agility,<br/>$str, $strength, $stam, $stamina<br/>$inCombat, $inCombatTime"]
         end
         
         BASE --> BASEVARS
@@ -312,8 +327,9 @@ classDiagram
         +fontFace: string
         +fontFaceName: string
         +fontJustifyHorizontal: string
+        +fontJustifyHorizontalName: string
         +fontSize: number
-        +color: string
+        +color: ColorTable
     }
     
     class DisplayTextEntry {
@@ -326,11 +342,15 @@ classDiagram
         +fontJustifyHorizontal: string
         +fontJustifyHorizontalName: string
         +fontSize: number
-        +color: string
+        +color: ColorTable
         +useDefaultFontFace: boolean
         +useDefaultFontSize: boolean
         +useDefaultFontColor: boolean
         +position: Position
+    }
+    
+    class ColorTable {
+        +color: string  (e.g. "FFFFFFFF")
     }
     
     class Position {
@@ -344,6 +364,8 @@ classDiagram
     
     DisplayText --> DefaultSettings
     DisplayText --> DisplayTextEntry
+    DisplayTextEntry --> ColorTable
+    DefaultSettings --> ColorTable
     DisplayTextEntry --> Position
 ```
 
