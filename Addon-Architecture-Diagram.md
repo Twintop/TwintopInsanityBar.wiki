@@ -1,4 +1,4 @@
-# Twintop's Resource Bar Architecture Diagram
+# Addon Architecture Diagram
 
 This document illustrates the system architecture of the Twintop's Resource Bar addon using Shadow Priest as the example specialization.
 
