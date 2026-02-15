@@ -8,14 +8,17 @@ This document illustrates the system architecture of the Twintop's Resource Bar 
 flowchart TB
     subgraph "🔄 Initialization Flow"
         A["🎮 PLAYER_SPECIALIZATION_CHANGED<br/>or Addon Load"] --> B["SwitchSpec()"]
-        B --> C["FillSpellData_Shadow()"]
-        B --> D["LoadFromSpecializationCache()"]
-        B --> E["Assign RefreshLookupData_Shadow<br/>to TRB.Functions.RefreshLookupData"]
-        B --> F["EventRegistration()"]
+        B --> B1["talents:GetTalents()"]
+        B1 --> C["FillSpellData_Shadow()"]
+        C --> D["LoadFromSpecializationCache()"]
+        D --> D1["TargetData:New()"]
+        D1 --> E["Assign RefreshLookupData_Shadow<br/>to TRB.Functions.RefreshLookupData"]
+        E --> E1["Initialize lookup/lookupLogic tables"]
+        E1 --> F["EventRegistration()"]
         F --> G["Character:EventRegistration()"]
         G --> H["📡 Register WoW Events"]
         G --> I["Enable timerFrame OnUpdate"]
-        B --> J["ConstructResourceBar()"]
+        F --> J["ConstructResourceBar()"]
         J --> K["Create Threshold Frames"]
         J --> L["Bar:ConstructBarGroups()"]
     end
