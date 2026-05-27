@@ -7,13 +7,14 @@ This document provides a detailed diagram of how bar text processing works in th
 ```mermaid
 flowchart TB
     subgraph "📝 Bar Text Settings"
-        BTS[("displayText.barText[]<br/>• enabled<br/>• text<br/>• font settings<br/>• position")]
+        BTS[("displayText.barText[]<br/>• enabled<br/>• text<br/>• font settings<br/>• position (relativeToFrame)")]
     end
 
     subgraph "💾 Data Sources"
-        LU[("TRB.Data.lookup<br/>Formatted strings<br/>$insanity → '|cFF00FF00150|r'")]
+        LU[("TRB.Data.lookup<br/>Formatted strings<br/>$insanity → colorized text")]
         LL[("TRB.Data.lookupLogic<br/>Raw values<br/>$insanity → 150")]
         BTV[("barTextVariables<br/>• icons[]<br/>• values[]")]
+        AV[("TRB.Data.activeVariables<br/>Set of $vars / #icons<br/>actually referenced by enabled<br/>bar text entries")]
     end
 
     subgraph "📦 barTextVariables Provenance"
@@ -21,6 +22,11 @@ flowchart TB
         GCV["GetCommonValues(additional)"] --> BTV
         FBVR[("barTextVariablesRegistry<br/>[compositeKey] → FillBarTextVariables()")]
         FBVR -->|"Invoked by<br/>EnsureSpecCache()"| BTV
+    end
+
+    subgraph "🚦 Refresh Gates"
+        LD[("TRB.Data.lookupDirty<br/>(MarkLookupDirty / LookupChanged)")]
+        VR[("TRB.Data.barTextVisibilityRefreshNeeded<br/>(set by ProcessBars on hidden→visible)")]
     end
 
     subgraph "🖼️ Frame Infrastructure"
@@ -31,8 +37,18 @@ flowchart TB
     LU --> URBT
     LL --> URBT
     BTV --> URBT
+    AV --> URBT
+    LD --> URBT
+    VR --> URBT
     URBT --> TF
 ```
+
+The two refresh-gate flags allow `UpdateResourceBarText` to early-exit when nothing has changed:
+
+- **`lookupDirty`** — set by `MarkLookupDirty()` or `LookupChanged()` whenever lookup-affecting state changes. Cleared once consumed.
+- **`barTextVisibilityRefreshNeeded`** — set by `BarVisibility:ProcessBars()` on a hidden→visible transition so newly-shown bars get a forced repaint.
+
+When `not visibilityRefresh and not lookupDirty and not inCombat and not HasActiveTimers()`, the function returns immediately without any string work.
 
 ## Bar Text Variables Provenance
 
@@ -64,15 +80,38 @@ flowchart TB
 
 The `GetCommonIcons()` and `GetCommonValues()` functions in `Functions/BarText.lua` provide the base set of icons and values shared across all specializations. Each spec's `FillBarTextVariables()` passes spec-specific additions that get appended to the common set.
 
+## Active Variable Set (Per-Spec Filter)
+
+Not every variable in `barTextVariables` is actually used by the user's current bar text templates. `BuildActiveVariableSet(settings)` scans all enabled `displayText.barText[i].text` strings and extracts the set of `$variable` and `#icon` tokens actually referenced. The result lives at `TRB.Data.activeVariables`.
+
+```mermaid
+flowchart LR
+    SETTINGS[("settings.displayText.barText[]")] --> SCAN["BuildActiveVariableSet()"]
+    SCAN -->|"%$[%a_][%w_]*"| VARS["$variable matches"]
+    SCAN -->|"#[%a_][%w_]*"| ICONS["#icon matches"]
+    VARS --> AV[("TRB.Data.activeVariables")]
+    ICONS --> AV
+    AV -->|"Read by"| RLD["RefreshLookupData_X()<br/>(spec implementations)"]
+    RLD -->|"Skip work for unused vars"| LU[("lookup / lookupLogic")]
+```
+
+Spec `RefreshLookupData` implementations consult `activeVariables` to skip computing values that no enabled bar text entry references. The set is rebuilt when it is `nil` (after settings changes that invalidate it).
+
 ## Complete Processing Flow
 
 ```mermaid
 flowchart TB
     subgraph "🔄 Update Entry Point"
-        START["UpdateResourceBarText(settings, refreshText)"] --> RLDB["RefreshLookupDataBase(settings)"]
+        START["UpdateResourceBarText(settings, refreshText)"] --> GATE{"visibilityRefresh<br/>OR lookupDirty<br/>OR inCombat<br/>OR HasActiveTimers?"}
+        GATE -->|"No"| EARLY["Early return (no work)"]
+        GATE -->|"Yes"| CLEAR["Clear lookupDirty"]
+        CLEAR --> AVCHECK{"activeVariables nil?"}
+        AVCHECK -->|"Yes"| BAVS["BuildActiveVariableSet(settings)"]
+        AVCHECK -->|"No"| RLDB
+        BAVS --> RLDB["RefreshLookupDataBase(settings)"]
         RLDB -->|"Stats, health, GCD"| LU1[("lookup")]
         RLDB -->|"Raw values"| LL1[("lookupLogic")]
-        START --> RLD["TRB.Functions.RefreshLookupData()"]
+        RLDB --> RLD["TRB.Functions.RefreshLookupData()"]
         RLD -->|"Spec variables"| LU1
         RLD -->|"Spec raw values"| LL1
     end
@@ -94,20 +133,26 @@ flowchart TB
         TREE --> RIVFBT["RemoveInvalidVariablesFromBarText(tree)"]
     end
 
-    subgraph "⚖️ Conditional Evaluation"
-        RIVFBT --> FOREACH["For each logic block"]
-        FOREACH --> GETVAR["Get logicVariables[]"]
-        GETVAR --> IVFS["IsValidVariableForSpec(var)"]
-        IVFS -->|"Invalid"| INVALID["Mark block INVALID"]
-        IVFS -->|"Valid"| GETRAW["Get lookupLogic[var]"]
-        GETRAW --> BUILD["Build evaluable string"]
-        BUILD -->|"! → not<br/>& → and<br/>|| → or"| EVAL["loadstring('return (...)')()"]
-        EVAL -->|"true"| TRUE["Return trueResult branch"]
-        EVAL -->|"false"| FALSE["Return falseResult branch"]
+    subgraph "⚖️ Conditional Evaluation (Compiled)"
+        RIVFBT --> FOREACH["For each logic node"]
+        FOREACH --> COMPCHECK{"node.compiledExpression nil?"}
+        COMPCHECK -->|"Yes — first run"| COMP["CompileConditionalExpression(node)<br/>• Normalize ! & || → not / and / or<br/>• Build varInfos { var, IsValidVariableForSpec }<br/>• loadstring once → fn(v1, v2, …)"]
+        COMP --> CACHE_CE[("node.compiledExpression<br/>{ fn, varCount, varInfos }<br/>or { invalid = true }")]
+        COMPCHECK -->|"No — cached"| CACHE_CE
+        CACHE_CE --> CHECK_INV{"invalid?"}
+        CHECK_INV -->|"Yes"| INVALID["Mark block INVALID"]
+        CHECK_INV -->|"No"| RESOLVE["ResolveConditionalValues(ce)<br/>(read lookupLogic[var] per varInfo)"]
+        RESOLVE --> CALL["ce.fn(unpack(args))"]
+        CALL -->|"true"| TRUE["Return trueResult branch"]
+        CALL -->|"false"| FALSE["Return falseResult branch"]
         TRUE --> RECURSE["Recurse into child barText[]"]
         FALSE --> RECURSE
         INVALID --> RECURSE
     end
+
+    %% Compiled expressions eliminate per-frame loadstring + string.find +
+    %% operator normalization. Each conditional is compiled once on first hit
+    %% and reused on every subsequent UpdateResourceBarText call.
 
     subgraph "🔤 Token Replacement"
         RIVFBT -->|"Processed text"| GFBTC["GetFromBarTextCache(text)"]
@@ -128,43 +173,60 @@ flowchart TB
     RECURSE --> GFBTC
 ```
 
-## Frame Resolution: `GetBarTextFrame()` and `CreateBarTextFrames()`
+## Frame Resolution: `GetAnchorFrame()`, `GetBarTextFrame()`, and `CreateBarTextFrames()`
 
-Frame resolution is split across two functions:
+Frame resolution is now layered across three functions:
 
-- **`GetBarTextFrame()`** (in each ClassModule) resolves class-specific bar frames (primary, health, mana, combo points, stagger, defensives, etc.).
-- **`CreateBarTextFrames()`** (in Functions/BarText.lua) handles special cases (`UIParent`, `AllComboPoints`) and the `_G` fallback **before** calling `GetBarTextFrame()`.
+1. **`GetAnchorFrame(relativeToFrame, classId, specId)`** (in Functions/BarText.lua) — the unified entry point. Handles `UIParent`, the `Container::<barGroupKey>` prefix, and otherwise delegates to `Class:GetBarTextFrame()`.
+2. **`GetBarTextFrame()`** (in each ClassModule) — resolves class-specific bar frames (primary, health, mana, combo-point nodes, stagger, defensives, etc.).
+3. **`CreateBarTextFrames()`** (in Functions/BarText.lua) — creates the text frames using the resolver above, with `_G["TwintopResourceBarFrame_" .. name]` as a final fallback.
 
 ```mermaid
 flowchart TB
-    subgraph "📍 CreateBarTextFrames() — Special Cases"
-        INPUT["relativeToFrame string<br/>e.g., 'Resource', 'UIParent', 'ComboPoint1'"]
-        INPUT --> SPECIAL{"Special case?"}
-        SPECIAL -->|"'UIParent'"| UI["UIParent frame<br/>(always valid, always visible)"]
-        SPECIAL -->|"'AllComboPoints'"| ALLCP["Skip (no single frame)"]
-        SPECIAL -->|"Other"| GBTF["GetBarTextFrame(relativeToFrame)"]
-        GBTF --> RESULT{"frame returned?"}
-        RESULT -->|"nil"| GLOBAL["Fallback: _G['TwintopResourceBarFrame_'..name]"]
-        RESULT -->|"frame"| RETURN["Use returned frame"]
+    subgraph "📍 GetAnchorFrame() — Unified Entry"
+        INPUT["relativeToFrame string<br/>e.g. 'Resource', 'UIParent',<br/>'ComboPoint1', 'Container::comboPoints'"]
+        INPUT --> SPECIAL{"Match prefix?"}
+        SPECIAL -->|"'UIParent'"| UI["return UIParent, true, true"]
+        SPECIAL -->|"'Container::<key>'"| CONT["GetContainerAnchorDefinition(classId, specId, key)"]
+        CONT --> CFR["BarGroup:GetContainerFrame()<br/>+ barGroup.isVisible"]
+        SPECIAL -->|"Other"| GBTF["Class:GetBarTextFrame(relativeToFrame)"]
+        GBTF --> RET["Return (frame, isEnabled, isVisible)"]
+        UI --> RET
+        CFR --> RET
     end
 
-    subgraph "🔍 GetBarTextFrame() — Class-Specific Resolution"
+    subgraph "🔍 GetBarTextFrame() — Class-Specific"
         STRIP["Strip underscores"] --> MATCH{"Match frame type"}
-        
         MATCH -->|"'Resource' / 'ResourceBar'"| PRI["barGroups.primary:GetNode(1):GetResourceFrame()"]
         MATCH -->|"'HealthBar'"| HEALTH["barGroups.health:GetNode(1):GetResourceFrame()"]
         MATCH -->|"'ManaBar'"| MANA["barGroups.mana:GetNode(1):GetResourceFrame()"]
         MATCH -->|"'ComboPointN'"| CP["barGroups.secondary/defensives:GetNode(N):GetResourceFrame()"]
         MATCH -->|"Class-specific frames"| CUSTOM["e.g. 'StaggerBar' (Monk)<br/>'IgnorePain*', 'ShieldBlock*' (Warrior)"]
         MATCH -->|"No match"| NIL["Return nil, true, false"]
-        
-        PRI --> RET["Return (frame, isEnabled, isVisible)"]
-        HEALTH --> RET
-        MANA --> RET
-        CP --> RET
-        CUSTOM --> RET
+        PRI --> RET2["(frame, isEnabled, isVisible)"]
+        HEALTH --> RET2
+        MANA --> RET2
+        CP --> RET2
+        CUSTOM --> RET2
+    end
+
+    subgraph "🏗 CreateBarTextFrames() — Frame Creation"
+        CBTF["For each barText entry"] --> CALL["GetAnchorFrame(relativeToFrame)"]
+        CALL --> CHECK{"frame returned?"}
+        CHECK -->|"nil"| FALLBACK["_G['TwintopResourceBarFrame_' .. name]"]
+        CHECK -->|"frame"| MAKE["CreateFrame('Frame', name, parent)<br/>+ CreateFontString"]
+        FALLBACK --> MAKE
     end
 ```
+
+### Container Anchors (`Container::<barGroupKey>`)
+
+The `Container::` prefix lets bar text anchor to an entire multi-node bar's **container frame** instead of an individual node. Useful for labels that should follow the whole row of combo points / runes / soul fragments rather than a single charge.
+
+- Supported resource types (from `containerAnchorLabelByResourceType`): `AngelicFeather`, `ArcaneCharges`, `BoneShield`, `Chi`, `ComboPoints`, `Essence`, `HolyPower`, `Icicles`, `Lightweaver`, `MaelstromWeapon`, `Runes`, `SoulFragments`, `SoulShards`, `TipOfTheSpear`, `WhirlwindCharges`.
+- A bar type opts in by setting `allowContainerAnchor = true` (default) and having `maxNodes > 1` in its `BarGroupsFactory:GetSpecConfiguration(specId)` entry.
+- `GetContainerAnchorOptions(classId, specId)` returns the list of valid container anchors for a spec's anchor dropdown.
+- `IsEntryAnchoredToBarGroup(entry, barGroupKey, classId, specId)` answers "is this bar text entry anchored to this bar group?" — used when a layout pass needs to reposition all bar text attached to a given group.
 
 > **Note:** Each class module implements its own `GetBarTextFrame()` with only the frame types that class uses. For example, Priest handles `Resource`, `HealthBar`, and `ManaBar`; Warrior handles `Resource`, `HealthBar`, `IgnorePain*`, `ShieldBlock*`, and `ComboPointN` (for defensives); Monk handles `Resource`, `HealthBar`, and `StaggerBar`.
 
@@ -289,30 +351,40 @@ flowchart LR
 flowchart TB
     subgraph "💾 Caching Layers"
         INPUT2["Raw bar text string"]
-        
+
         INPUT2 --> TREECACHE{"barTextTree cache?"}
         TREECACHE -->|"Miss"| PARSETREE["Parse with CreateBarTextTree()"]
         PARSETREE --> STORETREE["Store in TRB.Data.cache.barTextTree[text]"]
         TREECACHE -->|"Hit"| USETREE["Use cached tree"]
-        
-        STORETREE --> EVALUATE["Evaluate conditionals"]
+
+        STORETREE --> EVALUATE["Evaluate conditionals<br/>(via node.compiledExpression)"]
         USETREE --> EVALUATE
-        
+
         EVALUATE --> PROCESSED2["Processed text (conditionals resolved)"]
-        
-        PROCESSED2 --> TEXTCACHE{"barText cache?"}
+
+        PROCESSED2 --> TEXTCACHE{"barTextCacheHash hit?"}
         TEXTCACHE -->|"Miss"| PARSETEXT["Parse with AddToBarTextCache()"]
-        PARSETEXT --> STORETEXT["Store in TRB.Data.cache.barText[text]"]
+        PARSETEXT --> STORETEXT["Append TRB.Data.cache.barText<br/>+ update barTextCacheHash"]
         TEXTCACHE -->|"Hit"| USETEXT["Use cached format"]
-        
+
         STORETEXT --> CACHEENTRY
         USETEXT --> CACHEENTRY
-        
+
         CACHEENTRY[("Cache Entry<br/>• cleanedText<br/>• stringFormat<br/>• variables[]")]
-        
+
         CACHEENTRY --> FORMAT["string.format(stringFormat, ...)"]
     end
 ```
+
+Three complementary caches keep per-frame string work near-zero:
+
+| Cache | Key | Stores |
+| - | - | - |
+| `TRB.Data.cache.symbols[text]` | Raw text | Tokenized symbol positions from `ScanForLogicSymbols` |
+| `TRB.Data.cache.barTextTree[text]` | Raw text | Parsed conditional tree (with compiled expressions attached to nodes lazily) |
+| `TRB.Data.cache.barText[]` + `barTextCacheHash[cleanedText]` | Cleaned text | Format string + variable list for `string.format` |
+
+`ClearBarTextCacheHash()` wipes the hash whenever settings changes might invalidate the cached format strings. Compiled expressions live on tree nodes (`node.compiledExpression`) and are rebuilt automatically the next time the node is evaluated.
 
 ## Bar Text Settings Structure
 
@@ -375,16 +447,26 @@ classDiagram
 sequenceDiagram
     participant SwitchSpec
     participant CreateBarTextFrames
+    participant GetAnchorFrame
     participant GetBarTextFrame
     participant WoW API
     participant textFrames
 
     SwitchSpec->>CreateBarTextFrames: CreateBarTextFrames(classId, specId)
-    
+
     loop For each barText entry
-        CreateBarTextFrames->>GetBarTextFrame: GetBarTextFrame(relativeToFrame)
-        GetBarTextFrame-->>CreateBarTextFrames: (frame, isEnabled, isVisible)
-        
+        CreateBarTextFrames->>GetAnchorFrame: GetAnchorFrame(relativeToFrame, classId, specId)
+        alt UIParent
+            GetAnchorFrame-->>CreateBarTextFrames: (UIParent, true, true)
+        else Container::barGroupKey
+            GetAnchorFrame->>GetAnchorFrame: GetContainerAnchorDefinition()
+            GetAnchorFrame-->>CreateBarTextFrames: (BarGroup:GetContainerFrame(), true, isVisible)
+        else Class-specific
+            GetAnchorFrame->>GetBarTextFrame: Class:GetBarTextFrame(relativeToFrame)
+            GetBarTextFrame-->>GetAnchorFrame: (frame, isEnabled, isVisible)
+            GetAnchorFrame-->>CreateBarTextFrames: (frame, isEnabled, isVisible)
+        end
+
         alt Frame found
             CreateBarTextFrames->>WoW API: CreateFrame("Frame", name, parentFrame)
             WoW API-->>CreateBarTextFrames: newFrame
@@ -402,19 +484,31 @@ sequenceDiagram
 
 | Function | File | Purpose |
 | - | - | - |
-| `UpdateResourceBarText()` | Functions/BarText.lua | Main entry point, orchestrates full update |
+| `UpdateResourceBarText()` | Functions/BarText.lua | Main entry point, orchestrates full update with early-out gates |
 | `RefreshLookupDataBase()` | Functions/BarText.lua | Populates base stats in lookup tables |
 | `GetReturnText()` | Functions/BarText.lua | Processes conditionals and returns final text |
 | `CreateBarTextTree()` | Functions/BarText.lua | Parses text into conditional tree structure |
 | `ScanForLogicSymbols()` | Functions/BarText.lua | Tokenizes symbols for parsing |
 | `RemoveInvalidVariablesFromBarText()` | Functions/BarText.lua | Evaluates conditionals, returns processed text |
+| `CompileConditionalExpression()` | Functions/BarText.lua | Compiles a node's condition into a reusable Lua function (one-shot `loadstring`) |
+| `ResolveConditionalValues()` | Functions/BarText.lua | Reads `lookupLogic[var]` for each `varInfo` and returns the argument list |
 | `AddToBarTextCache()` | Functions/BarText.lua | Tokenizes variables, creates format string |
 | `GetFromBarTextCache()` | Functions/BarText.lua | Retrieves cached parse result |
 | `GetFromBarTextTreeCache()` | Functions/BarText.lua | Retrieves cached tree structure |
+| `ClearBarTextCacheHash()` | Functions/BarText.lua | Wipes the `barTextCacheHash` lookup (e.g. after settings edits) |
+| `BuildActiveVariableSet()` | Functions/BarText.lua | Scans enabled bar text and populates `TRB.Data.activeVariables` |
+| `LookupChanged()` / `MarkLookupDirty()` | Functions/BarText.lua | Sets `TRB.Data.lookupDirty` to force a refresh next tick |
+| `InvalidateLookupMemoization()` | Functions/BarText.lua | Clears any cached lookup-derived memoization |
+| `GetAnchorFrame()` | Functions/BarText.lua | Unified frame resolver (UIParent / `Container::*` / class delegate) |
+| `GetContainerAnchorOptions()` | Functions/BarText.lua | Returns valid `Container::*` anchors for a spec's anchor dropdown |
+| `IsEntryAnchoredToBarGroup()` | Functions/BarText.lua | Tests if a bar text entry is anchored to a specific BarGroup |
+| `RepositionBarTextEntry()` | Functions/BarText.lua | Repositions a single text frame after position/anchor edits |
 | `IsValidVariableForSpec()` | ClassModules/*.lua | Validates variable for current spec |
 | `IsValidVariableBase()` | Functions/BarText.lua | Validates common base variables |
-| `GetBarTextFrame()` | ClassModules/*.lua | Resolves frame reference to actual Frame |
+| `GetBarTextFrame()` | ClassModules/*.lua | Resolves class-specific frame reference |
 | `CreateBarTextFrames()` | Functions/BarText.lua | Creates text frame infrastructure |
+| `Show()` / `Hide()` | Functions/BarText.lua | Bulk show/hide of bar text frames (used by `HideResourceBar`); honors `UIParent`-anchored entries during transitions |
+| `TimerPrecision()` | Functions/BarText.lua | Helper for formatting timer values with consistent precision |
 | `GetCommonIcons()` | Functions/BarText.lua | Returns base icon entries shared by all specs |
 | `GetCommonValues()` | Functions/BarText.lua | Returns base value entries shared by all specs |
 | `FillBarTextVariables()` | ClassModules/Classes/*.lua | Populates specCacheEntry.barTextVariables |
@@ -425,10 +519,15 @@ sequenceDiagram
 | - | - | - |
 | `TRB.Data.lookup` | Global | Formatted colored strings for display |
 | `TRB.Data.lookupLogic` | Global | Raw numeric values for conditional evaluation |
+| `TRB.Data.barTextVariables` | Global | Effective `{ icons, values }` for the active spec (populated via `FillBarTextVariables`) |
 | `TRB.Data.barTextVariablesRegistry` | Global | Maps compositeKey → `FillBarTextVariables()` function |
-| `specCache[compositeKey].barTextVariables` | Per-spec | Valid variable definitions `{ icons = {}, values = {} }` |
+| `TRB.Data.activeVariables` | Global | Set of `$var` / `#icon` tokens actually referenced by enabled bar text entries (built by `BuildActiveVariableSet`) |
+| `TRB.Data.lookupDirty` | Global | Boolean flag; when `true` the next `UpdateResourceBarText` will refresh the lookup tables |
+| `TRB.Data.barTextVisibilityRefreshNeeded` | Global | Boolean flag set by `BarVisibility:ProcessBars()` on a hidden→visible transition; forces one refresh |
+| `specCache[compositeKey].barTextVariables` | Per-spec | Per-spec variable definitions `{ icons = {}, values = {} }` |
 | `TRB.Data.cache.barText` | Global | Cached parsed text with format strings |
-| `TRB.Data.cache.barTextTree` | Global | Cached conditional tree structures |
+| `TRB.Data.cache.barTextTree` | Global | Cached conditional tree structures (with `node.compiledExpression`) |
 | `TRB.Data.cache.symbols` | Global | Cached tokenized symbol positions |
+| `barTextCacheHash` | Local upvalue (BarText.lua) | O(1) `cleanedText` → `cache.barText` index; cleared by `ClearBarTextCacheHash` |
 | `TRB.Frames.textFrames` | Global | Array of text Frame objects |
 | `settings.displayText.barText` | Spec settings | User-configured bar text entries |
