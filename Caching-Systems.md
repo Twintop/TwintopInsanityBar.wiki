@@ -10,20 +10,30 @@ flowchart TB
         subgraph "📝 Bar Text Parsing"
             BT["barText[]<br/>Parsed format strings"]
             SYM["symbols{}<br/>Tokenized positions"]
-            BTT["barTextTree{}<br/>Conditional trees"]
+            BTT["barTextTree{}<br/>Conditional trees<br/>(node.compiledExpression)"]
         end
 
         subgraph "🎨 Color Cache"
             CB["colors.bar{}<br/>Status bar colors"]
             CBD["colors.border{}<br/>Border colors"]
             CBK["colors.backdrop{}<br/>Background colors"]
+            CG["colors.gradient{}<br/>Gradient indicator colors"]
         end
 
         subgraph "📊 Value Cache"
             VB["values.bar{}<br/>Bar position/value"]
             VT["values.threshold{}<br/>Threshold positions"]
             VR["values.resource{}<br/>Resource-specific"]
+            VCT["values.castTime{}<br/>Spell cast times"]
+            VFR["values.frame{}<br/>Text frame state"]
             VRG["values.range{}<br/>Spell range checks"]
+        end
+
+        subgraph "🌈 Color Curve Caches"
+            SCC["stepColorCurves{}<br/>Step gradient curves"]
+            TCC["thresholdCurves{}<br/>Threshold color curves"]
+            IVCC["iconVertexColorCurves{}<br/>Threshold icon vertex colors"]
+            HC["healthCurve / healthCurveKey<br/>Health-bar color curve + key"]
         end
 
         TS["thresholdSpells[]<br/>Filtered threshold list"]
@@ -43,6 +53,21 @@ flowchart TB
         SREG["specRegistry<br/>compositeKey → entry"]
         SREGID["specRegistryByIds<br/>[classId][specId] → entry"]
         BTVR["barTextVariablesRegistry<br/>compositeKey → FillBarTextVariables()"]
+        BTR["BarTypeRegistry singleton<br/>(Classes/Bar.lua)"]
+    end
+
+    subgraph "Local Upvalues (Module-Scoped)"
+        BTCH["barTextCacheHash<br/>(Functions/BarText.lua)"]
+        SFC["showFrameCache<br/>(Functions/BarText.lua)"]
+        RGBA["rgbaCache<br/>(Functions/Color.lua)"]
+        AURA["auraCacheBuffer / auraRequests / allBuffsCache<br/>(Functions/Aura.lua)"]
+        PLC["Profiles.listCache<br/>(Functions/Profiles.lua)"]
+    end
+
+    subgraph "Refresh Flags (Not Caches)"
+        LD["TRB.Data.lookupDirty"]
+        AV["TRB.Data.activeVariables"]
+        VRN["TRB.Data.barTextVisibilityRefreshNeeded"]
     end
 
     subgraph "Live Data (Not Cached)"
@@ -153,9 +178,19 @@ Prevent redundant frame color updates for performance.
 | **Population** | `SetBackdropColor()` in Functions/Bar.lua |
 | **Structure** | `{ [frameKey]: { r, g, b, a } }` |
 
+#### cache.colors.gradient
+
+| Property | Value |
+| - | - |
+| **Purpose** | Caches resolved gradient indicator colors (e.g. overcap gradients) so each tick can skip the lerp math when inputs are unchanged |
+| **Location** | `TRB.Data.cache.colors.gradient = {}` |
+| **Population** | Indicator color resolution paths in Functions/Bar.lua / Functions/Color.lua |
+| **Structure** | `{ [gradientKey]: { r, g, b, a } }` (varies by call site) |
+
 **Invalidation Points (all color caches):**
 
-- `ResetCaches()` in Functions/Bar.lua
+- `ResetColorCaches()` in Functions/Character.lua (wipes all four)
+- `ResetCaches()` (which calls `ResetColorCaches()`)
 - `ApplyBarGroupsAppearance()` in Functions/Bar.lua
 - `ConstructBarGroups()` in Functions/Bar.lua
 - Options panel texture/color changes
@@ -200,6 +235,34 @@ Prevent redundant frame value updates.
 | **Population** | Used by class modules for resource-specific caching |
 | **Structure** | Varies by class module |
 
+#### cache.values.castTime
+
+| Property | Value |
+| - | - |
+| **Purpose** | Caches spell cast time calculations to skip redundant API calls |
+| **Location** | `TRB.Data.cache.values.castTime = {}` |
+| **Population** | `Spell:GetCastTime()` in Classes/Spell.lua |
+| **Access** | Checked before recalculating cast times |
+| **Structure** | `{ [cacheKey]: number }` |
+
+**Invalidation Points:**
+
+- Cleared in Functions/Aura.lua on haste-affecting aura changes (`UNIT_AURA`, spell cast events)
+
+#### cache.values.frame
+
+| Property | Value |
+| - | - |
+| **Purpose** | Caches text frame state (rendered text, frame level) to skip redundant updates |
+| **Location** | `TRB.Data.cache.values.frame = {}` |
+| **Population** | `UpdateResourceBarText()` in Functions/BarText.lua |
+| **Access** | Checked before setting text or frame level |
+| **Structure** | `{ ["textFramesN"]: { text: string, level: string } }` |
+
+**Invalidation Points:**
+
+- Cleared on spec switch (Druid) and bar text editor changes
+
 #### cache.values.range
 
 | Property | Value |
@@ -229,6 +292,48 @@ Prevent redundant frame value updates.
 **Invalidation Points:**
 
 - Repopulated on talent/spec change via `ResetCaches()`
+
+---
+
+### 1.5 Color Curve Caches
+
+Memoization for the expensive `C_CurveUtil`-backed color curves used by the health bar, gradient indicators, and threshold lines/icons. These caches live directly under `TRB.Data.cache` (alongside `colors` and `values`), not inside them.
+
+#### cache.stepColorCurves
+
+| Property | Value |
+| - | - |
+| **Purpose** | Memoizes step-based color curves (e.g. multi-stop gradients) so curve objects are not rebuilt every frame |
+| **Location** | `TRB.Data.cache.stepColorCurves = {}` |
+| **Population** | `Functions/Color.lua` (line ~323) on first request for a given key |
+| **Invalidation** | `TRB.Functions.Color:ClearStepColorCurveCache()` (Color.lua ~394) — **not** called from `ResetCaches`; must be invoked explicitly when stop definitions change |
+
+#### cache.thresholdCurves
+
+| Property | Value |
+| - | - |
+| **Purpose** | Memoizes threshold-line color curves |
+| **Location** | `TRB.Data.cache.thresholdCurves = {}` |
+| **Population** | `Functions/Color.lua` (line ~466) |
+| **Invalidation** | `TRB.Functions.Color:ClearThresholdCurveCache()` (Color.lua ~502) — **not** called from `ResetCaches`; invoked when threshold color settings change |
+
+#### cache.iconVertexColorCurves
+
+| Property | Value |
+| - | - |
+| **Purpose** | Per-threshold cached icon vertex colors |
+| **Location** | `TRB.Data.cache.iconVertexColorCurves = {}` |
+| **Population** | `Functions/Color.lua` (line ~553) |
+| **Invalidation** | Wiped in-place at Color.lua ~555 when an upstream input changes |
+
+#### cache.healthCurve / cache.healthCurveKey
+
+| Property | Value |
+| - | - |
+| **Purpose** | Caches the active `C_CurveUtil` health-color curve object together with a composite key used to detect when settings have changed |
+| **Location** | `TRB.Data.cache.healthCurve`, `TRB.Data.cache.healthCurveKey` |
+| **Population** | `Functions/Character.lua` (lines ~213, ~263) — rebuilt when `healthCurveKey` no longer matches the current settings hash |
+| **Invalidation** | Set to `nil` by `ResetColorCaches()` (Character.lua ~1011) so the next health update rebuilds from fresh settings |
 
 ---
 
@@ -390,21 +495,61 @@ Values change constantly (resources, buffs, stats) so caching would be counterpr
 
 ---
 
-## 4. processedLogicStrings - Conditional Evaluation Cache
+## 4. node.compiledExpression - Compiled Conditional Cache
 
-Internal cache stored within each bar text tree node.
+Replaces the old `processedLogicStrings` per-node cache. Each bar text tree node now stores a **compiled Lua function** for its conditional expression so the `loadstring()` + operator-normalisation work happens once per node, not once per frame.
 
 | Property | Value |
 | - | - |
-| **Purpose** | Caches the result of conditional logic evaluation to avoid redundant `loadstring()` calls |
-| **Location** | Stored within each bar text tree node |
-| **Population** | `RemoveInvalidVariablesFromBarText()` in Functions/BarText.lua |
-| **Access** | Checked before evaluating logic |
-| **Values** | `"TRUE"`, `"FALSE"`, `"NONE"`, `"INVALID"` |
+| **Purpose** | Caches a one-shot compilation of a node's conditional expression for reuse on every subsequent tick |
+| **Location** | `node.compiledExpression` on each tree node inside `TRB.Data.cache.barTextTree` |
+| **Population** | `CompileConditionalExpression(node)` in Functions/BarText.lua (called lazily when `node.compiledExpression == nil`) |
+| **Access** | `ResolveConditionalValues(ce)` resolves `lookupLogic[var]` per `varInfo`, then calls `ce.fn(unpack(args))` |
+| **Structure** | `{ fn = function, varCount = number, varInfos = { { var, IsValidVariableForSpec } } }` or `{ invalid = true }` |
 
-**Note:** Caching is skipped for floating-point comparisons (`canCache = false`) since these can change between frames.
+**Invalidation:** Cleared transitively when `cache.barTextTree` is wiped (e.g. via `ResetCaches()` or bar text editor changes). Individual nodes also rebuild automatically when `compiledExpression` is `nil`.
 
-**Invalidation:** Cleared when `cache.barTextTree` is cleared.
+> The legacy `processedLogicStrings` field is **gone** — do not look for `"TRUE"`/`"FALSE"`/`"NONE"`/`"INVALID"` string sentinels.
+
+---
+
+## 4a. Local Upvalue Caches (Module-Scoped)
+
+Several caches live as `local` variables inside `Functions/*.lua` rather than under `TRB.Data.cache`. They are not visible globally and are managed by dedicated clear helpers.
+
+### barTextCacheHash (Functions/BarText.lua ~L210)
+
+| Property | Value |
+| - | - |
+| **Purpose** | O(1) `cleanedText` → `TRB.Data.cache.barText` index, avoiding linear scans of the array cache |
+| **Population** | `AddToBarTextCache()` |
+| **Invalidation** | `TRB.Functions.BarText:ClearBarTextCacheHash()` — called by `ResetCaches()` |
+
+### showFrameCache (Functions/BarText.lua ~L1431)
+
+| Property | Value |
+| - | - |
+| **Purpose** | Per-frame show/visibility state for bar text frames, so `Show()`/`Hide()` don't re-issue identical visibility calls |
+| **Invalidation** | Wiped at the start of every `UpdateResourceBarText()` call (~L1485) |
+
+### rgbaCache (Functions/Color.lua ~L9)
+
+| Property | Value |
+| - | - |
+| **Purpose** | Memoizes `GetRGBAFromString(s, normalize)` for the common case (no color/alpha adjustment). A given hex string always maps to the same RGBA, so the cache never *needs* invalidation — it is cleared only to bound memory. |
+| **Key** | `hexString .. (normalize and "T" or "F")` |
+| **Population** | First call to `GetRGBAFromString` with `canCache = true` |
+| **Invalidation** | `TRB.Functions.Color:ClearRGBACache()` — called from `ResetColorCaches()` |
+
+### Aura System Caches (Functions/Aura.lua)
+
+Independent lifecycle from `ResetCaches()`. Enabled/disabled per-spec by `Aura:EnableUnitAuraCache()` / `Aura:DisableUnitAuraCache()` (currently used by Warrior, Paladin, Priest, Evoker modules).
+
+| Cache | Purpose | Lifecycle |
+| - | - | - |
+| `auraCacheBuffer` | Buffer of `AuraData[]` indexed by unit ID | Wiped on `UNIT_AURA` events |
+| `auraRequests` | Pending `SnapshotBuff` requests keyed by `auraInstanceID` with optional `positionHint` | Drained as `UNIT_AURA` events resolve them |
+| `allBuffsCache` | Snapshot of the player's full buff list | Expires after `AURA_CACHE_MAX_DURATION = 1` second |
 
 ---
 
@@ -428,6 +573,32 @@ Not a cache itself, but a flag signaling when stat values need to be re-fetched.
 
 ---
 
+## 5a. Lookup / Bar Text Refresh Flags
+
+Not caches themselves, but coordination flags that gate the per-frame refresh path. See [docs/bar-text-processing.md](docs/bar-text-processing.md) for full details.
+
+| Flag | Location | Purpose |
+| - | - | - |
+| `TRB.Data.lookupDirty` | Global | Set by `MarkLookupDirty()` / `LookupChanged()`; consumed by the next `UpdateResourceBarText()` to force a refresh |
+| `TRB.Data.activeVariables` | Global | Set of `$var` / `#icon` tokens actually referenced by enabled bar text. Built by `BuildActiveVariableSet()`. Set to `nil` by `ResetCaches()` so it is rebuilt on next refresh |
+| `TRB.Data.barTextVisibilityRefreshNeeded` | Global | Set by `BarVisibility:ProcessBars()` on a hidden→visible transition; forces one refresh |
+
+---
+
+## 5b. Profiles.listCache (Functions/Profiles.lua)
+
+The Profiles module memoises its enumerated profile-name lists to avoid re-walking `SavedVariables` on every options panel render.
+
+| Property | Value |
+| - | - |
+| **Purpose** | Caches per-spec and global profile-name lists for the Profiles options UI |
+| **Location** | `TRB.Functions.Profiles.listCache` (instance property) |
+| **Structure** | `{ spec = { [className] = { [specName] = string[] } }, core = string[] }` |
+| **Population** | `EnsureSpecList(className, specName)` / `EnsureCoreList()` (Profiles.lua ~L1045–1063) |
+| **Invalidation** | `Profiles:InvalidateCache()` (sets `listCache = nil`) — called from Save/Delete/Rename/Import/Export paths in Profiles.lua and from `WagoCreator.lua` |
+
+---
+
 ## 6. Cache Invalidation Summary
 
 ```mermaid
@@ -440,6 +611,7 @@ flowchart TB
         TC["Talent Change"]
         TGT["Target Change"]
         SD["Spec Disable"]
+        HA["Haste/Aura Change"]
     end
 
     subgraph "Caches Affected"
@@ -449,57 +621,86 @@ flowchart TB
         THV["values.threshold"]
         THS["thresholdSpells"]
         RNG["values.range"]
+        CT["values.castTime"]
+        FR["values.frame"]
     end
 
     SS --> ALL
     BTE --> BTG
+    BTE --> FR
     BC --> COLB
     BC --> THV
     BA --> COLB
     TC --> THS
     TGT -->|"Partial"| RNG
     SD -->|"Full clear"| RNG
+    HA --> CT
 ```
 
 ### Event → Cache Clearing Matrix
 
 | Event | Caches Cleared |
 | - | - |
-| **Spec Switch** | All caches via `ResetCaches()` |
-| **Bar Text Edit** | `barText`, `symbols`, `barTextTree` |
-| **Bar Construction** | `colors.border`, `colors.backdrop`, `values.threshold` |
-| **Bar Appearance Change** | `colors.border`, `colors.backdrop` |
+| **Spec Switch** | All caches via `ResetCaches()` + `activeVariables = nil` |
+| **Bar Text Edit** | `barText` + `barTextCacheHash`, `symbols`, `barTextTree` (→ also clears `node.compiledExpression`), `values.frame`, `activeVariables` |
+| **Bar Construction** | `colors.{bar,border,backdrop,gradient}`, `healthCurve`, `rgbaCache`, `values.threshold` |
+| **Bar Appearance Change** | `colors.{bar,border,backdrop,gradient}`, `healthCurve`, `rgbaCache` (via `ResetColorCaches`) |
 | **Talent Change** | `thresholdSpells` |
 | **Target Change** | `values.range` (partial - specific spells) |
 | **Spec Disable** | `values.range` (full clear) |
+| **Haste/Aura Change** | `values.castTime` |
+| **UNIT_AURA (when aura cache enabled)** | `auraCacheBuffer`, `allBuffsCache` (1s expiry) |
+| **Threshold color settings change** | `thresholdCurves` (manual `ClearThresholdCurveCache()`) |
+| **Step color stop definitions change** | `stepColorCurves` (manual `ClearStepColorCurveCache()`) |
+| **Profile save/delete/rename/import/export** | `Profiles.listCache` (via `InvalidateCache()`) |
 
 ---
 
 ## 7. ResetCaches() Function
 
-Located in Functions/Bar.lua, this is the primary cache clearing function:
+Located in Functions/Character.lua, this is the primary cache clearing function:
 
 ```lua
-function TRB.Functions.Bar:ResetCaches()
-    TRB.Data.cache = {
-        barText = {},
-        symbols = {},
-        barTextTree = {},
-        colors = {
-            bar = {},
-            border = {},
-            backdrop = {}
-        },
-        values = {
-            bar = {},
-            threshold = {},
-            resource = {},
-            range = {}
-        },
-        thresholdSpells = {}
-    }
+function TRB.Functions.Character:ResetCaches()
+    wipe(TRB.Data.cache.barText)
+    TRB.Functions.BarText:ClearBarTextCacheHash()
+    wipe(TRB.Data.cache.symbols)
+    wipe(TRB.Data.cache.barTextTree)
+    TRB.Data.activeVariables = nil
+    wipe(TRB.Data.cache.values.bar)
+    wipe(TRB.Data.cache.values.resource)
+    wipe(TRB.Data.cache.values.threshold)
+    TRB.Functions.Character:ResetColorCaches()
+    -- Range check cache is NOT reset here; it tracks enabled state across spec changes
+    --TRB.Data.cache.values.range = {}
+    TRB.Functions.Character:GetThresholdSpells(TRB.Data.spellsData.spells, TRB.Data.talents)
 end
 ```
+
+`ResetColorCaches()` (also in Functions/Character.lua) clears the color caches and color curves separately:
+
+```lua
+function TRB.Functions.Character:ResetColorCaches()
+    wipe(TRB.Data.cache.colors.border)
+    wipe(TRB.Data.cache.colors.bar)
+    wipe(TRB.Data.cache.colors.backdrop)
+    wipe(TRB.Data.cache.colors.gradient)
+    TRB.Data.cache.healthCurve = nil
+    TRB.Data.cache.healthCurveKey = nil
+    TRB.Functions.Color:ClearRGBACache()
+end
+```
+
+**Note:** The following are NOT cleared by `ResetCaches()` — each has its own invalidation path:
+
+- `cache.values.castTime` — cleared from `Functions/Aura.lua` on haste-affecting aura changes
+- `cache.values.frame` — cleared on bar text editor edits and Druid spec switches
+- `cache.values.range` — lifecycle tied to spell range check enable/disable
+- `cache.stepColorCurves` — cleared via `Color:ClearStepColorCurveCache()` when stop definitions change
+- `cache.thresholdCurves` — cleared via `Color:ClearThresholdCurveCache()` when threshold color settings change
+- `cache.iconVertexColorCurves` — wiped in-place when its upstream input changes
+- Aura caches in `Functions/Aura.lua` — managed by `Aura:EnableUnitAuraCache()` / `DisableUnitAuraCache()` and `UNIT_AURA` events
+- `Profiles.listCache` — cleared via `Profiles:InvalidateCache()` on profile mutations
 
 ### When ResetCaches() is Called
 
@@ -507,6 +708,7 @@ end
 2. **Bar Construction** - `ConstructResourceBar()` in each class module
 3. **Options Apply** - When settings change requires full refresh
 4. **Reset Defaults** - When user resets to default settings
+5. **Bar Text Editor** - Font/position/text changes in options panels
 
 ---
 
