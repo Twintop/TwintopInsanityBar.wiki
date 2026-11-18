@@ -42,6 +42,27 @@ Measured with `/trb tickcost calibrate` on a Live client (interface 120105) on 2
 | `UnitPower` | 267 |
 | `UnitPowerPercent` with a color curve | 7,215 |
 
+A second run on 2026-11-18, in combat in a raid, priced the calls bar text is made of:
+
+| Operation | ns per call |
+| - | - |
+| `pairs` or `ipairs`, per step | About 60 |
+| `issecretvalue` | 69 |
+| `GetGlidingInfo` | 141 |
+| `UnitSpellHaste` | 172 |
+| `GetUnitSpeed` | 200 |
+| `tostring` | 203 |
+| `UnitGetTotalAbsorbs` | 208 |
+| `UnitHealth` | 223 |
+| `Number:RoundTo`, two decimal places | 1,207 |
+| `String:ConvertToShortNumberNotation` | 1,964 |
+| `UnitPowerPercent` with a color curve | 2,830 |
+| `C_Spell.IsSpellUsable` | 3,219 |
+| `UnitHealthPercent` with a color curve | 3,479 |
+| `String:ConvertToAbbreviatedNumber` (`AbbreviateNumbers`) | 3,672 |
+
+The plain Lua and widget costs matched the October run. Four things stand apart: abbreviating a number, a curve read, `IsSpellUsable`, and the addon's own number formatters. Everything else is under 250 ns. So the first question about any value on a hot path is whether it is abbreviated, curved, or usability-checked, and whether anything shows the result.
+
 The offline harness (desktop Lua 5.1) runs plain Lua about 4 times faster: a Lua call costs 7 ns there and a table read 2 ns. Harness section times multiplied by about 4 roughly matched the same sections in game. Harness widgets and most APIs are stubs that cost almost nothing, so the in-game tick also pays real API and widget costs the harness doesn't show.
 
 ### Per Tick
@@ -58,13 +79,23 @@ The offline harness (desktop Lua 5.1) runs plain Lua about 4 times faster: a Lua
 | Garbage per harness tick | 0 KB steady; 0.18 KB when the resource changes every tick (the newly formatted strings) |
 | Under 1 µs each in the harness | `Bar:HideResourceBar` with no visibility change, `FlushHealthValues`, `UpdateBuffCues`, the curve memo, `HasActiveTimers`, and `UpdateCustomThresholdLines` |
 
+| In-game tick in a raid, Shadow Priest (`/trb tickcost 130`, 2026-11-18, before the display list) | 0.751 ms, with a bar text pass on every tick: text render 0.182 ms, lookup base 0.054 ms, lookup spec 0.043 ms, and `SetText` 0.008 ms (5.3 calls a tick) |
+| The same, a later pull with the display list | 0.701 ms: text render 0.137 ms, lookup base 0.053 ms, lookup spec 0.041 ms, and `SetText` 0.008 ms (5.5 calls a tick); every other section within 0.003 ms |
+| The same, a later pull with stats, cast bar values, and timer bars refreshed only when shown | 0.699 ms: lookup base 0.048 ms (p95 0.094 ms, from 0.115 ms); text render and every other section unchanged |
+| The health read in that raid (`health read`, before health was abbreviated only when shown) | 0.025 ms a tick, p95 0.077 ms: five abbreviations and two curve reads on every health event |
+| What the tick's unattributed remainder held (`/trb tickcost detail`, same raid) | The class module's own update 0.087 ms (probe overhead included), `SpellBase:IsUsable` 0.033 ms for 7 calls, `GetPrimaryResourceCost` 0.016 ms for 4 calls, buff resets 0.008 ms, and 0.024 ms left |
+| Harness bar text pass, Shadow Priest, the same profile (2026-11-18) | 6,213 VM instructions with nothing changing and 7,351 in active combat before the display list; 4,399 and 5,447 after |
+
+| A stat event's re-read in a raid (2026-11-18, before stats were formatted only when shown) | About 60 µs for the nine secondary stats, on about 1 tick in 10; most of it formatting |
+| Cost per VM instruction in game, from sections with a known instruction count (2026-11-18) | About 20 ns for this code: `Class:HasActiveTimers` for Shadow is 144 instructions and measured about 2.5 µs |
+
 These are dated measurements. Re-measure before quoting them for current code.
 
 ## What Dominates a Tick
 
 - Lua work. An in-game tick makes about 100 API calls at 0.1 to 0.3 µs each, a small share of the whole. The rest is Lua running in WoW's VM, about 4 times slower than desktop Lua. A change saves time by removing Lua work or calls; swapping one call for another of the same price saves nothing.
 - Curve evaluations. At 7.2 µs, `UnitPowerPercent` or `UnitHealthPercent` with a curve is the one expensive call. See [Avoid repeat curve evaluations](#avoid-repeat-curve-evaluations).
-- Bar text, about half the tick. Work for text nobody can see adds up: in the audit's profile, 34 of the 41 enabled entries were anchored to hidden bars, and resolving their anchors every tick cost about half the bar text time. Bar text resolves each anchor's state once per pass, by anchor name, and skips the entries on hidden anchors.
+- Bar text, about half the tick. Work for text nobody can see adds up: in the audit's profile, 34 of the 41 enabled entries were anchored to hidden bars, and resolving their anchors every tick cost about half the bar text time. A fresh install has the same shape: about 33 of its 39 enabled entries are on bars that start hidden. Bar text groups the enabled entries by anchor once (the display list), resolves each anchor's state once per pass, and never touches the entries on a hidden anchor.
 - The spec's update makes up most of the rest: snapshots, threshold lines, fills, and Color Indicators.
 
 Two things that look per tick are not:
@@ -171,13 +202,15 @@ With nothing marked dirty, `UpdateResourceBarText` skips the lookup refresh, in 
 | - | - |
 | `/trb tickcost` | Measures for 130 seconds |
 | `/trb tickcost <seconds>` | Measures for 1 to 600 seconds |
+| `/trb tickcost detail [seconds]` | The same run with more sections: the lookup refresh by refresher, timer formatting and buff time reads, the text render's class anchors, validators, and timers gate, and what `other` holds (the class module's own update, spell usability and cost reads, buff resets, cooldown times, and so on) |
 | `/trb tickcost stop` | Ends the run in progress and reports it |
-| `/trb tickcost calibrate` | Prints the per-call costs above, in ns, for this client |
+| `/trb tickcost calibrate` | Prints the per-call costs above, in ns, for this client, including the number formatters, `AbbreviateNumbers`, `IsSpellUsable`, and the health and speed reads |
 | `/trb tickcost powercheck` | A 15-second check of two premises of the curve memo: whether `UnitPower` changes between frames without a power event, and whether `UnitPowerPercent` returns a new color object per call |
 
 A run prints the tick's average, 95th percentile, and maximum, how many ticks were in combat, and curve memo hits and evaluations per tick. It then prints the time per tick of each section (visibility, lookup refresh, bar text, thresholds, indicators, fills, Custom Bars, and others), and the addon's frame scripts per second outside the tick.
 
 - A baseline is `/trb tickcost 130` as a Shadow Priest in a garrison. Compare a change only against runs made the same way. Shorter runs in real content are good for finding hot spots but don't compare with the baseline.
+- A detail run wraps about twice as many calls, so its totals don't compare with a plain run's. Use it to see where a section's time goes, then measure the change with plain runs.
 - The probe's section and script wrappers add about 1 µs per wrapped call. Compare runs with the same probe features on, or confirm with an independent addon profiler.
 
 ### Offline: the Harness
@@ -188,6 +221,7 @@ The smoke-load harness (`build/harness/load.lua`) loads the addon under stubs of
 - Warm up 50 ticks, then time thousands of calls to `TRB.Frames.timerFrame:onUpdate(0.06)` (over 0.05, so every call is a tick).
 - Use a precise clock. The harness's `GetTime` is `os.clock`, which on Windows has about 1 ms resolution. The audit ran the harness from Python through lupa and exposed `time.perf_counter` to Lua.
 - For instruction and call counts, sample with `debug.sethook`. For garbage, compare `collectgarbage("count")` with the collector stopped.
+- To compare two versions of one function, count every VM instruction inside it with `debug.sethook(hook, "c", 1)`. The count is exact. A sampling count hook aliases on the tick's fixed instruction stream and misattributes, and wall-clock runs vary by about 10%, so interleave the two versions and take medians.
 - Time a spec update alone only inside `CurveMemo:SetActive(true)` and `(false)`, as the tick does. Outside it, one call made 1.3 KB of garbage the real tick doesn't make.
 
 Read the results with the harness's gaps in mind: widgets cost nothing, `UnitPower` returns a constant unless the driver varies it, and no cast bar, cooldown, aura, or target is live, so the in-game tick does more. Some iterator steps and `string.match` calls come from the stubs, not the addon. Run-to-run noise is about 10%. Profile Lua hot spots in the harness first, then confirm in game. [Developer Tooling](Developer-Tooling) covers setting up the harness.
@@ -220,4 +254,5 @@ The audit read every hot path, measured a Shadow Priest tick in the harness, and
 | Drop a hard-coded secret flag so plain values memoize | In combat the values are secret anyway, so each refresh pays an extra `issecretvalue` call per value and saves nothing |
 | Skip the in-combat aura re-poll | It is the only path for some never-secret auras |
 | Throttle a per-frame change whose time is known | Shows it up to 50 ms late; check for the known time instead |
+| Remember a formatted string to skip its `string.format` | In game a C call such as `string.format` costs what 5 to 10 Lua instructions do, so the compare costs about what it saves. Skip the Lua work around the call instead: the cast bar refresher writes its constant values only when one changes, which drops their table writes too |
 | A plain-value flag that skips `issecretvalue` on cooldown reads | A missed flag site fails only in game, on a secret comparison, and the harness can't catch it: its `issecretvalue` stub returns false |

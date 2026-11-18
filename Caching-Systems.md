@@ -39,7 +39,7 @@ flowchart TB
     end
 
     subgraph "🧠 Module-Scoped Caches"
-        BTX["BarText.lua: template hash, render plans,<br/>signature functions, entry states, anchor plans, …"]
+        BTX["BarText.lua: template hash, render plans,<br/>signature functions, entry states, anchor plans, display list, …"]
         COL["Color.lua: RGBA parses, fast curve tries,<br/>health curve records, curve metadata"]
         CM["CurveMemo.lua: per-tick curve results"]
         CDMC["CooldownManager.lua: index, per-time reads, quarantine"]
@@ -198,14 +198,15 @@ See [Bar Text Processing System](Bar-Text-Processing-System) for how these fit t
 | `barTextSignatureFns` | Raw text | Compiled branch-signature function, `0` (no conditions), or `false` (interpreted) | `ClearBarTextCacheHash()` |
 | `barTextRenderPlans` | Raw text, then signature | The `cache.barText` template for that branch combination | `ClearBarTextCacheHash()` |
 | `barTextEntryStates` | Entry index | Last plan, color, argument values, secret flags, engine failure count | `ClearBarTextCacheHash()`, `CreateBarTextFrames()` |
-| `anchorPlans` | Anchor name | How the name resolves (screen, self-driven bar, recharge, totem slot, container, bar group, class) | Never; a plan reads live bars every time |
+| `anchorPlans` | Anchor name | How the name resolves (screen, self-driven bar, recharge, totem slot, container, bar group, class), and a self-driven bar's fade check | Never; a plan reads live bars every time |
+| `displayAnchors`, `displayConstrained` (the display list) | Anchor, then entry | The enabled entries grouped by anchor, each with its frame cache and resolved text; the entries with a width limit | Rebuilt on the next pass after `BuildActiveVariableSet()`, `CreateBarTextFrames()`, or `RepositionBarTextEntry()`, or when the drawn list, its length, or `values.frame` is a different table |
 | `normalizedAnchorKeys`, `anchorKeyMatches` | Anchor name, pattern | Underscore-free name; pattern captures | Never |
 | `containerAnchorValid` | Class, spec, bar group | Whether that container anchor exists (spec configs are code data) | Never |
 | `boundTexts` | Custom Bar key, then text | Text with `$ability*` rewritten to the bar's own variables | `SetBoundBarVariables()` |
 | `colorCodes` | Color string | `"\|c" .. color` | `ClearColorCodes()`, from `ResetColorCaches()` |
 | `precisionFormatCache`, `minutesFormatCache`, `zeroTimerTexts` | Precision | `"%.Nf"`, `m:ss` formats, the zero time | Never (keyed by input) |
 | `timerFormatter` | Timer Precision settings | The engine's numeric rule formatter for duration objects | Rebuilt when the settings change |
-| `anchorStates`, `anchorsShown` | Anchor name | One pass's anchor state | Every `UpdateResourceBarText` / `Show` call |
+| `anchorsShown` | Anchor name | Whether `Show` found the anchor enabled and visible | Every `Show` call |
 
 Records of what was last written into the lookup tables, so an idle refresh writes nothing:
 
@@ -214,7 +215,8 @@ Records of what was last written into the lookup tables, so an idle refresh writ
 | `TRB.Data.prevLookupState` (`LookupChanged`) | Reformatting a value whose raw value and color didn't change; a secret always counts as changed. Cleared by `InvalidateLookupMemoization()` |
 | `baseWritten` | Copying stats and health until `statsValuesVersion` / `healthValuesVersion` move, or the lookup tables are replaced |
 | `petWrittenVersion`, `totemWrittenVersions`, `skyridingWritten` | Pet, totem, and Skyriding text until their values change |
-| Idle latches (`wasActive` per cast bar; target, timer bar, pet, totem, Skyriding) | Rewriting a refresher's blank idle values; re-armed when `lookupLogic` is replaced |
+| Idle latches (`wasActive` per cast bar; target, timer bar, pet, totem, Skyriding) | Rewriting a refresher's blank idle values; re-armed when `lookupLogic` is replaced or the active variables are rebuilt |
+| `written` per cast bar | Rewriting the cast bar values that hold through a cast (length, pushback, latency, spell, and interruptibility); the remaining time is written every pass. Cleared with the idle latches |
 
 ### 3.2 Color (`Core/Functions/Color.lua`)
 
@@ -351,7 +353,7 @@ flowchart TB
 | Event | Cleared |
 | - | - |
 | Spec switch, talent change, loading screen | Everything in `ResetCaches()` (via `LoadFromSpecializationCache`) |
-| Bar text edit | `ResetCaches()` or `ClearBarTextCacheHash()` plus `activeVariables`, then `CreateBarTextFrames()` (entry states) |
+| Bar text edit | `ResetCaches()` or `ClearBarTextCacheHash()` plus `activeVariables`, then `CreateBarTextFrames()` (entry states, display list) |
 | Appearance, texture, or color edit | `ResetColorCaches()`; layout passes also replace `values.threshold` |
 | Player `UNIT_AURA` | `values.resource`, `values.castTime`; `lookupDirty` |
 | Target change | `values.range` (`InvalidateSpellRanges`) |
@@ -359,7 +361,7 @@ flowchart TB
 | Spellbook change | `values.rangeInfo`, then range checks re-registered |
 | `SPELL_UPDATE_USABLE` | `SpellBase` usable generation |
 | Power or health event | That unit's `CurveMemo` results; health pieces marked dirty; additional power entry marked dirty |
-| Druid form change | `values.frame`, bar text frames rebuilt, lookup memo |
+| Druid form change | `values.frame`, bar text frames rebuilt (and with them the display list), lookup memo |
 | Cooldown Manager data change | CDM index |
 | Gear change | `Item` set piece counts |
 | Profile save, delete, rename, import, or export | `Profiles.listCache` |

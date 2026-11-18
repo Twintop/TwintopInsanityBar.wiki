@@ -154,6 +154,12 @@ flowchart TB
 - `lookup[var]` holds the display string. It can be a secret string: secret numbers only ever go through `string.format`, `BarText:TimerPrecision` (one precision for a bare secret), or `BarText:DurationTimerPrecision` (a duration object formatted by the engine's rule formatter, keeping the precision threshold and `m:ss`).
 - `lookupLogic[var]` holds the plain value conditions read. A secret never belongs there; a spec that has to fill the slot stores a presence boolean instead.
 - `BarText.LookupChanged(prevState, key, rawValue, color, isSecret)` skips reformatting a value whose raw value and color didn't change. A secret value always counts as changed.
+- The shared refreshers write only what an enabled entry shows:
+  - A stat is read on its event, but formatted only while an entry shows one of its variables (`UpdateStatsSnapshot` in `Core/Functions/Character.lua`). Formatting is most of a stat's cost.
+  - Health, max health, absorb, incoming heal, and heal absorb are read on their events, but abbreviated only while an entry shows that piece (`ReadHealthValues` in `Core/Functions/Character.lua`). The pet's health and resource, and their maximums, are the same in `RefreshPetLookupData`. One abbreviation costs about 3.7 µs in game.
+  - An Other Bars timer is skipped while neither of its variables is shown.
+  - The cast bar's remaining time is written on every pass. Its other values (length, pushback, latency, spell, and interruptibility) hold through a cast, so they are written when one of their inputs changes.
+- `BuildActiveVariableSet` re-arms every shared refresher, marks both stat buckets for another read, and reads health again, so a variable an entry starts showing is written on the next pass. The `bartext-refresh` harness driver checks that.
 - A Cooldown Manager value that can't be read renders `BarText:UnknownValue()` (or `UnknownTimerValue()`): nothing, `??`, or zero, per Global Options.
 
 ## Update Entry Point
@@ -167,22 +173,28 @@ flowchart TB
     AVS -->|yes| BAVS["BuildActiveVariableSet"]
     AVS -->|no| RL
     BAVS --> RL["RefreshLookupDataBase +<br/>TRB.Functions.RefreshLookupData"]
-    RL --> LOOP["For each enabled barText[i]"]
-    LOOP --> WC["Re-apply width constraint<br/>(memoized on the font)"]
-    WC --> NEED{"refreshText, Screen entry,<br/>or visibility refresh?"}
-    NEED -->|no| NEXT["Next entry"]
-    NEED -->|yes| AST["ResolveAnchorState(relativeToFrame)<br/>(cached per call)"]
+    RL --> DL{"Display list still<br/>matches the entries?"}
+    DL -->|no| BDL["BuildDisplayList<br/>(enabled entries grouped by anchor)"]
+    DL -->|yes| WC
+    BDL --> WC["Re-apply width constraints<br/>(entries with one; memoized on the font)"]
+    WC --> LOOP["For each anchor in the display list"]
+    LOOP --> NEED{"refreshText, Screen anchor,<br/>or visibility refresh?"}
+    NEED -->|no| NEXT["Next anchor"]
+    NEED -->|yes| GRP{"Bar group missing<br/>or hidden?"}
+    GRP -->|yes| HID["Mark its entries unwritten<br/>(once, when it goes hidden)"]
+    GRP -->|no| AST["ResolveAnchorState(plan, name)"]
     AST -->|FADING| HOLD["Keep last text while the bar fades"]
-    AST -->|HIDDEN| HID["frameCache.written = false"]
-    AST -->|SHOWN| PREV{"Preview or Edit Mode?"}
+    AST -->|HIDDEN| HID
+    AST -->|SHOWN| PREV{"For each of its entries:<br/>Preview or Edit Mode?"}
     PREV -->|yes| NAME["Write the entry's name"]
     PREV -->|no| REN["pcall RenderBarTextEntry(state, text, colorCode, force)"]
     REN -->|"error (3 in a row latches)"| LEGACY["GetReturnText(entry)"]
     REN -->|"rendered"| SET["font:SetText(result)"]
-    REN -->|"unchanged"| NEXT
+    REN -->|"unchanged"| NEXTE["Next entry"]
     LEGACY --> SET
     NAME --> SET
-    SET --> STRATA["Frame level / strata if changed"]
+    HID --> STRATA["Frame level / strata if changed"]
+    SET --> STRATA
 ```
 
 The early-out conditions in detail:
@@ -194,6 +206,18 @@ The early-out conditions in detail:
 | Combat tick | In combat, every tick unless the spec's `Class:HasEventDrivenCombatText()` is true (the default); then only when `$inCombatTime` is shown, and once per second if it is only used in bare checks |
 | Self-driven variable in use | A shown variable whose bar is running: a cast bar (or one fading out), a timer bar, Skyriding, speed while moving, a totem, or a Custom Bar timer. The tick it stops forces one more pass to blank it. |
 | Class timers | `Class:HasActiveTimers()`, a spec's own `$...Time` variables counting down. The tick they end forces one more pass. |
+
+## Display List
+
+A pass doesn't walk the entry list. `BuildDisplayList` groups the enabled entries by anchor (`position.relativeToFrame`) once, and each pass walks the anchors.
+
+- An anchor record holds its name, its anchor plan, the bar group its plan names (if any), and its entries. An entry record holds its index (also its text frame's), its settings, its frame cache, and its resolved text.
+- The list is rebuilt on the next pass after `BuildActiveVariableSet` (an Enabled toggle, a text edit, a profile or spec change, Custom Bar registration), `CreateBarTextFrames`, or `RepositionBarTextEntry`. It is also rebuilt when the drawn list, its length, or the frame cache table is a different one, as after a recomposed display text or a Druid form change.
+- Anchor visibility is not part of the list. Every pass resolves each anchor against the live bars, so a bar showing or hiding needs no rebuild.
+- An anchor whose bar group is missing or hidden is decided without a call, ahead of the fade check. Its entries are marked unwritten once, so they are rewritten when it shows, and they cost nothing until then.
+- Entries are drawn grouped by anchor, not in list order. An entry's color is read on every pass, because the color picker writes it without a rebuild.
+
+Code that changes which entries are enabled, or which anchor one is bound to, has to end in one of those three calls. It already must, for the text frames and the active variables to be right. The `bartext-display-list` harness driver checks each case.
 
 ## Render Engine
 
@@ -353,7 +377,7 @@ Each entry's `position.relativeToFrame` names what it is bound to. `GetAnchorPla
 | Class | Anything else (`Resource`, `HealthBar`, `ComboPoint3`, `StaggerBar`, …) | `Class:GetBarTextFrame(name)` in the active class module |
 
 - A container anchor exists for a spec's bar when its `BarGroupsFactory:GetSpecConfiguration` entry has `maxNodes > 1`, doesn't set `allowContainerAnchor = false`, and its resource type in the flavor's `TRB.Flavor.resourceTypes` has a `containerLabel`.
-- `ResolveAnchorState` turns the plan into one of three states per pass: fading (hold the text), hidden (skip and mark unwritten), or shown (render).
+- `ResolveAnchorState` turns the plan into one of three states per pass: fading (hold the text), hidden (skip and mark unwritten), or shown (render). A self-driven anchor's plan holds its own bar's fade check.
 - `BarText:GetAnchorCatalog(classId, specId)` builds the editor's Bound to Bar list: Screen, the main bar, containers, the spec's `SpecDescriptor.barTextAnchorFrames` (or `TRB.Flavor.globalBarTextAnchorFrames` for Global Bar Text), health, cast bars, timer bars, pet bars, totem slots, Skyriding, and the spec's Custom Bars. Each anchor is tagged with its options grouping (`screen`, `spec`, `castbar`, `otherBars`, `petBars`, `totems`, `skyriding`, `customBars`), which decides which Bar Text tab lists the entry.
 - `IsEntryInScope(entry, classId, specId)` drops Global Bar Text entries bound to a bar the spec can't have.
 
@@ -415,6 +439,7 @@ sequenceDiagram
 | `barTextSignatureFns` | Raw text | Compiled signature function, `0`, or `false` | `ClearBarTextCacheHash()` |
 | `barTextRenderPlans` | Raw text, then signature | The format plan for that branch combination | `ClearBarTextCacheHash()` |
 | `barTextEntryStates` | Entry index | Last plan, color, args, secret flags, engine failures | `ClearBarTextCacheHash()`, `CreateBarTextFrames()` |
+| `displayAnchors`, `displayConstrained` | Anchor, then entry | The [display list](#display-list): enabled entries grouped by anchor, and the entries with a width limit | Rebuilt on the next pass after `BuildActiveVariableSet()`, `CreateBarTextFrames()`, or `RepositionBarTextEntry()`, or for a different list, length, or frame cache |
 | `boundTexts` | Custom Bar key, then text | Rewritten Custom Bar text | `SetBoundBarVariables()` |
 | `anchorPlans`, `normalizedAnchorKeys`, `anchorKeyMatches` | Anchor name | Plan, normalized name, pattern captures | Never (name-keyed) |
 | `colorCodes` | Color string | `"\|c" .. color` | `ClearColorCodes()` |
@@ -494,6 +519,7 @@ The saved settings keep a spec's own `displayText` and the global `core.displayT
 | `RefreshCastbarLookupData()`, `RefreshTargetCastbarLookupData()`, `RefreshOtherBarsLookupData()`, `RefreshPetLookupData()`, `RefreshTotemLookupData()`, `RefreshCustomBarLookupData()`, `RefreshSkyridingLookupData()` | Core/Functions/BarText.lua | Shared refreshers for the self-driven and shared bars |
 | `TRB.Functions.RefreshLookupData()` | Class modules | The active spec's lookup refresh, assigned in `SwitchSpec` |
 | `BuildActiveVariableSet()` | Core/Functions/BarText.lua | Which variables, refresher groups, and self-driven variables enabled entries use |
+| `BuildDisplayList()` | Core/Functions/BarText.lua | Groups the enabled entries by anchor for the passes that follow |
 | `LookupChanged()` | Core/Functions/BarText.lua | Memoizes a lookup value and color; secrets always change |
 | `MarkLookupDirty()` / `InvalidateLookupMemoization()` | Core/Functions/BarText.lua | Force the next refresh (and clear the memo) |
 | `RenderBarTextEntry()` | Core/Functions/BarText.lua | Signature-keyed plan render with an unchanged-skip |

@@ -149,7 +149,7 @@ A driver is a Lua file under `build/harness/drivers/` that returns hook function
 
 ### drivers.ps1
 
-`drivers.ps1` runs 25 drivers, each with the events `ADDON_LOADED,PLAYER_LOGIN,PLAYER_ENTERING_WORLD`. Most run once for every class of every flavor. `options-tabs`, `colors`, `combat-conditions`, `timer-precision`, and `mounted-conditions` run once per flavor, as the flavor's first class. A run fails on any `FAIL`, any real error line, or no `PASS` line at all, and the script prints each failure with its traceback.
+`drivers.ps1` runs 27 drivers, each with the events `ADDON_LOADED,PLAYER_LOGIN,PLAYER_ENTERING_WORLD`. Most run once for every class of every flavor. `options-tabs`, `colors`, `combat-conditions`, `timer-precision`, `mounted-conditions`, `bartext-display-list`, and `bartext-refresh` run once per flavor, as the flavor's first class. A run fails on any `FAIL`, any real error line, or no `PASS` line at all, and the script prints each failure with its traceback.
 
 - It is the slowest check. `-Driver <name>` and `-Flavor <flavor>` narrow it while you work.
 - `-AddonDir <checkout>` runs this checkout's harness and drivers against another checkout, such as a `git worktree` of `main`. That shows a check fails without the fix it covers.
@@ -192,7 +192,9 @@ The workspace's LuaLS settings leave desktop Lua's `os`, `io`, `debug`, `package
 | `arcane-blast` | Every class | The Forever and TBC Mage's Arcane Blast bar: its gate, cast-tracked stacks and timer, aura sync, nodes, bar text, and audio counter; and that every template flavor's Rogue keeps its combo point anchors. |
 | `aura-conditions` | Every class | Custom Color Indicators and Buff Alerts that follow a buff by spell ID: on Classic and TBC, `UNIT_AURA` keeps them current and the options add, re-point, and remove them; on Live and Forever, nothing offers or reads them. |
 | `bartext-conformance` | Every class | The bar text engine (`RenderBarTextEntry`) renders what the legacy resolver (`GetReturnText`) does for every saved text and a list of edge cases, under seeded draws of values and secrets, and an unforced render skips only when nothing it shows changed. |
+| `bartext-display-list` | Per flavor | A bar text pass draws exactly the enabled entries on showing bars: through a bar hiding and showing again, a fading cast bar, a pass with no bar rendering, and every change to the entry list (a disabled, moved, added, or reordered entry, a replaced list, and a reset frame cache). |
 | `bartext-fonts` | `font-compare.ps1` | Writes the font each bar text string gets at login to `TRB_FONT_OUT`. |
+| `bartext-refresh` | Per flavor | The shared bar text refreshers write what newly shown text needs: a stat, a health piece, and a pet value are formatted only while an entry shows them and at once when one starts to, an idle timer bar's text reads its zero as soon as an entry shows it, and a cast's values are written when they change, for a chained cast, and into replaced lookup tables. |
 | `bartext-render` | `render-compare.ps1` | Plays a fixed scenario through the real tick and event handlers and writes every bar text change to `TRB_RENDER_OUT`. |
 | `brews` | Every class | The Live Brewmaster's Brews bar: nodes by talent, order, and enable box; charges counted from casts and the plain cooldown flags while the count is secret; bar text; one timer binding per recharge; and Color Indicator targets. |
 | `classic-overcap` | Every class | Classic's and TBC's Overcap indicators as rows in the Color Indicator priority list (a save's gradient Overcap moves there), their combat and Stealth rules, and the text's overcap color; the other flavors keep the gradient Overcap. |
@@ -292,7 +294,7 @@ A Core change that stops it applying refreshes it in the same pull request. The 
 3. Put the header back above the first `diff --git` line. No header line may start with `diff --git` or `@@`, and no `---` line may be followed by a `+++` line, or `git apply` reads the header as part of the patch.
 4. Run `git checkout HEAD -- Core/Init.lua Core/Classes/BarVisibility.lua Core/Functions/CurveMemo.lua` to take the probe out again.
 
-Renaming a function in the probe's `probeSectionTargets` list doesn't stop the patch applying, but `/trb tickcost` then fails with an error that names it. Update the list in the same refresh.
+Renaming a function in the probe's `probeSectionTargets` or `probeDetailTargets` list doesn't stop the patch applying, but `/trb tickcost` then fails with an error that names it. Update the list in the same refresh.
 
 ## Releasing
 
@@ -366,7 +368,7 @@ Each one packages as `TwintopInsanityBar` with no no-lib build, reads `CHANGELOG
 | A template (`Flavors/<Forever\|Classic\|TBC>/ClassModules/Templates/`) | `smoke.ps1` and `drivers.ps1` on Forever, Classic, and TBC, and `luals-check.ps1` | Each of those flavors has its own copy of the templates; make the change in every copy that needs it. |
 | A TOC, an XML include list, or a manifest | `smoke.ps1` on every flavor, then `drivers.ps1` | Run `dev-link.ps1` again for each linked client after a TOC change. |
 | A locale file (`Core/Localization/`) | `locale-check.ps1`, with `-Base <branch below>` on a stacked branch | lint-core skips locale files. Run the check again after every rebase. |
-| The bar text engine (`Core/Functions/BarText.lua`) | `drivers.ps1 -Driver bartext-conformance` and `-Driver timer-precision` while you work, then every driver, then `render-compare.ps1` | Add `-Saved <file>` to test a real save, `-SaveEntriesOnly` for a change that skips unused variables, and `font-compare.ps1` for a font change. |
+| The bar text engine (`Core/Functions/BarText.lua`) | `drivers.ps1 -Driver bartext-conformance`, `-Driver bartext-display-list`, `-Driver bartext-refresh`, and `-Driver timer-precision` while you work, then every driver, then `render-compare.ps1` | Add `-Saved <file>` to test a real save, `-SaveEntriesOnly` for a change that skips unused variables, and `font-compare.ps1` for a font change. |
 | A settings migration (`Flavors/<Flavor>/Migrations.lua`, `Core/Functions/Settings.lua`) | `smoke.ps1`, `drivers.ps1`, and a save replay | Replay a real save on the last release tag and on your branch: `TRB_SAVED`, events ending in `PLAYER_LOGOUT`, and `TRB_DUMP_SAVED`, chained across class IDs with each dump feeding the next login. Diff the final dumps and confirm the only differences are the ones the migration means to make. A Forever replay needs a driver that calls `parity.Install`. Diff `TRB_SNAPSHOT` output when defaults must not change. |
 | Options (`Core/Options/`, `ClassModules/Options/`) | `drivers.ps1` and `luals-check.ps1` | `smoke.ps1` never builds a tab; `options-tabs` builds every one. Also run the driver for the section you touched, such as `indicator-copies`, `indicator-modifiers`, `aura-conditions`, or `custom-bars`. |
 | A driver (`build/harness/drivers/`) | `drivers.ps1 -Driver <name>` on every flavor, the same with `-AddonDir <worktree of main>` to show it fails without the fix, and `luals-check.ps1` | LuaLS checks `build/` like the addon. |
