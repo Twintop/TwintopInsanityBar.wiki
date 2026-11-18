@@ -270,7 +270,7 @@ A bare check on any of these except `$petState` asks whether a pet is out.
 
 ### Totems
 
-Live tracks totem slots 1 to 8 for every specialization. Forever, Classic, and TBC track Shamans only, with slots 1 to 4 named for their element (Fire 1, Earth 2, Water 3, and Air 4); the slot names still work there as aliases. Names and times are secret in combat on Live and Forever, so they can't be compared. A bare check (`{$totem1Time}[...]`) asks whether that slot's totem is up. Each slot is also a bar text anchor, `TotemSlot1` and up, on the node showing it.
+Live tracks totem slots 1 to 8 for every specialization. Forever, Classic, and TBC track Shamans only, with slots 1 to 4 named for their element (Fire 1, Earth 2, Water 3, and Air 4); the slot names still work there as aliases. Names and times are display only on every flavor (on Live and Forever they can be secret in combat), so they can't be compared. A bare check (`{$totem1Time}[...]`) asks whether that slot's totem is up. Each slot is also a bar text anchor, `TotemSlot1` and up, on the node showing it.
 
 | Variable | Description | Games | Notes |
 | - | - | - | - |
@@ -359,7 +359,7 @@ Live only. A bare check on a time asks whether it's running; on a count, whether
 | `$boneShieldStacks` | Current number of Bone Shield stacks. | Integer | **Secret** |
 | `$boneShieldStacksMax` | Maximum number of Bone Shield stacks. | Integer |  |
 | `$boneShieldTime` | Time remaining on Bone Shield. When used for Boolean logic, it is TRUE or FALSE due to the underlying values being secret in nature. | Number | **Secret**; Needs Cooldown Manager |
-| `$coagulatingBloodStacks` | Current number of Coagulating Blood stacks, where each stack is 1%. Read from Blizzard's Cooldown Manager; renders as ?? when Coagulating Blood is not added to one of its viewers. | Integer | **Secret**; Needs Cooldown Manager |
+| `$coagulatingBloodStacks` | Current number of Coagulating Blood stacks, where each stack is 1%. Read from Blizzard's Cooldown Manager; until Coagulating Blood is added to one of its viewers, it shows what Cooldown Manager value when unavailable in Global Options picks. | Integer | **Secret**; Needs Cooldown Manager |
 | `$coagulatingBloodStacksMax` | Maximum number of Coagulating Blood stacks. | Integer |  |
 
 #### Frost

@@ -210,7 +210,7 @@ Registered bar types:
 | - | - |
 | Core built-ins | `mana`, `utility`, `castbar`, `targetCastbar`, `focusCastbar`, `petCastbar`, `gcd`, `fatigue`, `breath`, `feignDeath`, `petHealth`, `petPower`, `totems`; `fiveSecondRule` and `mainHandSwing` / `offHandSwing` / `rangedSwing` where the flavor has them; `skyridingSpeed`, `skyridingCharges`, `whirlingSurge`, `secondWind` with Skyriding |
 | Live class bars | Warrior `defensives`, `whirlwind`, `enrage`; Priest `holyWords`, `lightweaver`; Death Knight `boneShield`, `coagulatingBlood`; Mage `fireBlastCharges`, `shatter`, `arcaneSalvo`; Monk `brews`, `stagger`; Druid `ironfur`; Evoker `ebonMight`, `dragonrage`; Shaman `elementalBlastBuffs` |
-| Forever class bars | Druid `eclipse` (plus template secondaries such as Arcane Blast and Elemental Shield) |
+| Forever class bars | Druid `eclipse`, `rage`, and `energy` (plus template secondaries such as Arcane Blast and Elemental Shield) |
 | Classic and TBC class bars | Druid `rage` and `energy` |
 | Custom Bars | `custom_<id>`, per spec |
 
